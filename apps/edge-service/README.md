@@ -1,21 +1,23 @@
 # YachAI Edge Service
 
 Servidor local FastAPI para YachAI. Expone la evaluación de comprensión con
-Gemma mediante Ollama y la transcripción local mediante faster-whisper.
+Gemma mediante Ollama, transcripción con faster-whisper y síntesis local con
+Piper.
 
 ## Requisitos
 
-- macOS/Linux con Python 3.12.
+- Windows, macOS o Linux con Python 3.12 o 3.13.
 - Ollama instalado.
 - Modelo local `gemma4:e2b` descargado para usar `/evaluate`.
 - FFmpeg disponible para los formatos de audio que procese faster-whisper.
+- Una voz de Piper compatible para usar `/speak`.
 
 El servicio no descarga modelos al repositorio y no conserva los audios
 recibidos después de procesarlos.
 
 ## Instalación
 
-Desde `apps/edge-service`:
+Desde `apps/edge-service` en macOS o Linux:
 
 ```bash
 pyenv local 3.12.0
@@ -28,6 +30,16 @@ cp .env.example .env
 
 Si no usas pyenv, selecciona cualquier Python 3.12 disponible antes de crear
 `.venv`.
+
+En Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
 
 ## Gemma local
 
@@ -55,6 +67,36 @@ Documentación automática:
 
 - `http://localhost:8000/docs`
 - `http://localhost:8000/openapi.json`
+
+## Piper local
+
+Piper y la voz se instalan fuera del repositorio. Desde el entorno virtual:
+
+```bash
+python -m pip install "piper-tts>=1.6,<2"
+python -m piper.download_voices --data-dir local-models/piper es_MX-ald-medium
+```
+
+La descarga crea el modelo `.onnx` y su configuración `.onnx.json`. El paquete
+actual de Piper se distribuye bajo GPL-3.0. Revisa además el `MODEL_CARD` antes
+de distribuir una voz, porque cada modelo puede tener una licencia diferente.
+La compatibilidad de estas licencias con la licencia final de YachAI debe
+validarse antes de publicar la entrega.
+
+Configura `.env` con la ruta del modelo:
+
+```dotenv
+TTS_BACKEND=piper
+TTS_VOICE=yachi-es
+TTS_LANGUAGE=es
+TTS_MAX_TEXT_CHARS=1000
+PIPER_MODEL_PATH=local-models/piper/es_MX-ald-medium.onnx
+PIPER_USE_CUDA=false
+```
+
+El modelo se carga de forma diferida la primera vez que se solicita audio y se
+reutiliza durante la vida del proceso. Los modelos y audios generados no se
+versionan.
 
 ## Probar `/health`
 
@@ -103,6 +145,27 @@ curl -X POST http://localhost:8000/transcribe \
 La primera transcripción puede descargar/cargar el modelo `small` de
 faster-whisper. En ejecución real el archivo se escribe solo en un temporal y
 se elimina al terminar.
+
+## Probar `/speak`
+
+```bash
+curl -X POST http://localhost:8000/speak \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "text": "¡Muy bien! Entendiste la idea principal.",
+    "language": "es",
+    "voice": "yachi-es",
+    "speed": 1.0
+  }' \
+  --output feedback.wav
+```
+
+La respuesta exitosa usa `Content-Type: audio/wav`. Consulta la disponibilidad
+de la voz con:
+
+```bash
+curl http://localhost:8000/tts/status
+```
 
 ## Pruebas
 
