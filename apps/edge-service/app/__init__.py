@@ -1,0 +1,2 @@
+"""YachAI local edge service."""
+
