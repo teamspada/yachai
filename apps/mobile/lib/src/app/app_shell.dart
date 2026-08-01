@@ -5,10 +5,9 @@ import '../core/widgets/profile_avatar.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/avatar_catalog.dart';
 import '../features/onboarding/profile_scope.dart';
+import '../features/route/world_selector_screen.dart';
 
-/// Main shell: top bar with the profile avatar and the bottom navigation
-/// (Inicio, Ruta, Biblioteca). Ruta and Biblioteca show a generic
-/// placeholder until Diego/Paul wire up their real screens.
+/// Main shell: top bar with the profile avatar and the bottom navigation.
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -49,10 +48,7 @@ class _AppShellState extends State<AppShell> {
 
     final tabs = [
       HomeScreen(onContinue: () => _goToTab(1)),
-      const ComingSoonScreen(
-        title: 'Ruta',
-        message: 'Muy pronto podrás elegir tu mundo y avanzar por los niveles.',
-      ),
+      const WorldSelectorScreen(),
       const ComingSoonScreen(
         title: 'Biblioteca',
         message: 'Aquí verás tus mundos completados, estrellas y medallas.',

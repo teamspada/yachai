@@ -8,11 +8,9 @@ import 'router.dart';
 import 'theme.dart';
 
 class YachAiApp extends StatefulWidget {
-  const YachAiApp({super.key, ProfileController? profileController})
-      // ignore: prefer_initializing_formals
-      : _profileController = profileController;
+  const YachAiApp({super.key, this.profileController});
 
-  final ProfileController? _profileController;
+  final ProfileController? profileController;
 
   @override
   State<YachAiApp> createState() => _YachAiAppState();
@@ -24,7 +22,7 @@ class _YachAiAppState extends State<YachAiApp> {
   @override
   void initState() {
     super.initState();
-    _profileController = widget._profileController ?? ProfileController();
+    _profileController = widget.profileController ?? ProfileController();
     _profileController.load();
   }
 
@@ -43,14 +41,20 @@ class _YachAiAppState extends State<YachAiApp> {
         debugShowCheckedModeBanner: false,
         theme: buildYachaiTheme(),
         routes: buildAppRoutes(),
+        onGenerateRoute: onGenerateRoute,
         home: const AppRoot(),
       ),
     );
   }
 }
 
+/// Compatibility name used by the existing Ruta tests and integrations.
+class YachaiApp extends YachAiApp {
+  const YachaiApp({super.key, super.profileController});
+}
+
 /// Decides the initial screen based on profile state: a splash while
-/// loading, Welcome if there's no local profile yet, or the shell if there is.
+/// loading, Welcome if there is no local profile yet, or the shell otherwise.
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key});
 

@@ -82,6 +82,8 @@ local-models/
 local-assets/
 models/
 **/models/
+!apps/mobile/lib/src/shared/models/
+!apps/mobile/lib/src/shared/models/**
 *.gguf
 *.safetensors
 *.litertlm

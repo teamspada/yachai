@@ -2,18 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../features/onboarding/profile_setup_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
+import '../features/route/level_screen.dart';
+import '../features/route/phase_mock_screen.dart';
+import '../features/route/route_models.dart';
+import '../features/route/world_map_screen.dart';
+import '../features/route/world_selector_screen.dart';
 import 'app_shell.dart';
 
-/// Named routes for the app. `AppRoot` (in `app.dart`) decides the initial
-/// screen (welcome vs shell) reactively based on profile state; these named
-/// routes cover the rest of the navigation, and are the place where other
-/// features (route/, learning_session/) can register their own screens later.
-class AppRoutes {
-  AppRoutes._();
-
+abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const profileSetup = '/onboarding/profile';
   static const shell = '/shell';
+  static const route = '/route';
+  static const world = '/route/world';
+  static const level = '/route/level';
+  static const phase = '/route/phase';
 }
 
 Map<String, WidgetBuilder> buildAppRoutes() => {
@@ -21,3 +24,39 @@ Map<String, WidgetBuilder> buildAppRoutes() => {
       AppRoutes.profileSetup: (_) => const ProfileSetupScreen(),
       AppRoutes.shell: (_) => const AppShell(),
     };
+
+Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+  switch (settings.name) {
+    case AppRoutes.route:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => const WorldSelectorScreen(),
+      );
+    case AppRoutes.world:
+      final args = settings.arguments as WorldMapArgs;
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => WorldMapScreen(worldId: args.worldId),
+      );
+    case AppRoutes.level:
+      final args = settings.arguments as LevelArgs;
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => LevelScreen(
+          worldId: args.worldId,
+          levelId: args.levelId,
+        ),
+      );
+    case AppRoutes.phase:
+      final args = settings.arguments as PhaseArgs;
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => PhaseMockScreen(
+          worldId: args.worldId,
+          levelId: args.levelId,
+          phaseId: args.phaseId,
+        ),
+      );
+  }
+  return null;
+}
