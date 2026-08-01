@@ -64,6 +64,10 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('¿Qué encontró Nina entre las hojas?'), findsOneWidget);
+    expect(find.text('Escribe o graba tu respuesta'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Una respuesta escrita.');
+    expect(find.text('Una respuesta escrita.'), findsOneWidget);
 
     // Responder con recorder/API inyectados → feedback → continuar.
     await tester.scrollUntilVisible(
@@ -85,6 +89,7 @@ void main() {
     await tester.tap(find.text('Terminar y transcribir'));
     await tester.pumpAndSettle();
     expect(find.textContaining('semilla dorada'), findsWidgets);
+    _expectVisible(tester, find.text('Escribe o graba tu respuesta'));
 
     await tester.scrollUntilVisible(
       find.text('Enviar respuesta'),
@@ -95,6 +100,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enviar respuesta'));
     await tester.pumpAndSettle();
+    _expectVisible(tester, find.textContaining('¡Muy bien!'));
     await tester.scrollUntilVisible(
       find.text('Completar aventura'),
       300,
@@ -122,6 +128,12 @@ void main() {
       isTrue,
     );
   });
+}
+
+void _expectVisible(WidgetTester tester, Finder finder) {
+  final rect = tester.getRect(finder);
+  expect(rect.top, greaterThanOrEqualTo(0));
+  expect(rect.bottom, lessThanOrEqualTo(tester.view.physicalSize.height));
 }
 
 class _FakeRecorder implements AnswerRecorder {
