@@ -15,7 +15,7 @@ void main() {
     await tester.pumpWidget(const YachAiApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('YachAI'), findsOneWidget);
+    expect(find.textContaining('Soy Yachi'), findsOneWidget);
     expect(find.text('Comenzar'), findsOneWidget);
 
     await tester.tap(find.text('Comenzar'));

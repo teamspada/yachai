@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../shared/yachi/yachi_poses.dart';
 import 'home_progress_model.dart';
 
 class YachiGreetingCard extends StatelessWidget {
@@ -16,17 +17,8 @@ class YachiGreetingCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Row(
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: const BoxDecoration(
-                color: YachaiColors.primary,
-                shape: BoxShape.circle,
-              ),
-              alignment: Alignment.center,
-              child: const Text('🐹', style: TextStyle(fontSize: 28)),
-            ),
-            const SizedBox(width: 16),
+            const YachiImage(pose: YachiPose.explaining, height: 72),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -38,4 +38,15 @@ class ProfileController extends ChangeNotifier {
     _profile = profile;
     notifyListeners();
   }
+
+  /// Actualiza el nombre y/o el avatar del perfil existente y lo persiste.
+  /// No hace nada si todavía no hay perfil creado.
+  Future<void> updateProfile({String? name, String? avatarId}) async {
+    final current = _profile;
+    if (current == null) return;
+    final updated = current.copyWith(name: name?.trim(), avatarId: avatarId);
+    await _repository.save(updated);
+    _profile = updated;
+    notifyListeners();
+  }
 }

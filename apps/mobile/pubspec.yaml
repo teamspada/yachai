@@ -20,12 +20,27 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+# Ícono de la app (Android, iOS y web). Regenerar con:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/brand/logo-yachai.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#00B4D8"
+    theme_color: "#00B4D8"
 
 flutter:
   uses-material-design: true
 
   # Las carpetas de assets no son recursivas: listar cada subcarpeta.
   assets:
+    - assets/avatares/
+    - assets/brand/
     - assets/content/
     - assets/images/worlds/bosque_magico/
     - assets/images/worlds/isla_de_las_nubes/
