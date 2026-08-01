@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/router.dart';
-import '../../app/theme.dart';
 import '../../core/widgets/pill_button.dart';
+import '../../shared/yachi/yachi_poses.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -18,23 +18,12 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(),
-              Container(
-                width: 140,
-                height: 140,
-                decoration: const BoxDecoration(
-                  color: YachaiColors.primary,
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: const Text('🐹', style: TextStyle(fontSize: 72)),
+              const YachiImage(
+                pose: YachiPose.welcome,
+                height: 220,
+                semanticLabel: 'Yachi te saluda con la patita',
               ),
-              const SizedBox(height: 24),
-              Text(
-                'YachAI',
-                style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Text(
                 '¡Hola! Soy Yachi. Te voy a acompañar a leer cuentos y '
                 'responder preguntas para practicar juntos.',

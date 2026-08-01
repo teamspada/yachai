@@ -12,6 +12,15 @@ class Profile {
   final String avatarId;
   final DateTime createdAt;
 
+  /// Devuelve una copia con el nombre y/o el avatar cambiados.
+  /// `profileId` y `createdAt` son inmutables: identifican el perfil.
+  Profile copyWith({String? name, String? avatarId}) => Profile(
+        profileId: profileId,
+        name: name ?? this.name,
+        avatarId: avatarId ?? this.avatarId,
+        createdAt: createdAt,
+      );
+
   Map<String, dynamic> toJson() => {
         'profile_id': profileId,
         'name': name,

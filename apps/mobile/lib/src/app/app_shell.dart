@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../core/widgets/profile_avatar.dart';
+import '../core/widgets/yachai_logo.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/library_screen.dart';
 import '../features/onboarding/avatar_catalog.dart';
 import '../features/onboarding/profile_scope.dart';
 import '../features/route/world_selector_screen.dart';
+import 'router.dart';
 
 /// Main shell: top bar with the profile avatar and the bottom navigation.
 class AppShell extends StatefulWidget {
@@ -20,30 +22,6 @@ class _AppShellState extends State<AppShell> {
 
   void _goToTab(int index) => setState(() => _selectedIndex = index);
 
-  void _showProfileSheet(BuildContext context) {
-    final profile = ProfileScope.of(context).profile;
-    if (profile == null) return;
-    final avatar = avatarById(profile.avatarId);
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ProfileAvatar(color: avatar.color, emoji: avatar.emoji, size: 72),
-            const SizedBox(height: 16),
-            Text(
-              profile.name,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final profile = ProfileScope.of(context).profile;
@@ -57,17 +35,29 @@ class _AppShellState extends State<AppShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('YachAI'),
+        centerTitle: false,
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            YachaiLogo(size: 32),
+            SizedBox(width: 10),
+            Text('YachAI'),
+          ],
+        ),
         actions: [
           if (avatar != null)
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: GestureDetector(
-                onTap: () => _showProfileSheet(context),
-                child: ProfileAvatar(
-                  color: avatar.color,
-                  emoji: avatar.emoji,
-                  size: 36,
+              child: Tooltip(
+                message: 'Tu perfil',
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => Navigator.of(context).pushNamed(AppRoutes.profile),
+                  child: ProfileAvatar(
+                    color: avatar.color,
+                    imageAsset: avatar.imageAsset,
+                    size: 36,
+                  ),
                 ),
               ),
             ),
