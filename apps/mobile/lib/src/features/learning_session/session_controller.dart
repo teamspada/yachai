@@ -291,6 +291,7 @@ class SessionController extends ChangeNotifier {
     _disposed = true;
     _recordingTimer?.cancel();
     unawaited(recorder.dispose());
+    unawaited(speaker.dispose());
     super.dispose();
   }
 }
