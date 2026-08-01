@@ -23,14 +23,17 @@ void main() {
             'bosque_magico_nivel_01_fase_02',
             'bosque_magico_nivel_02_fase_01',
             'bosque_magico_nivel_02_fase_02',
+            'bosque_magico_nivel_03_fase_01',
+            'bosque_magico_nivel_03_fase_02',
           ],
           completedLevels: const [
             'bosque_magico_nivel_01',
             'bosque_magico_nivel_02',
+            'bosque_magico_nivel_03',
           ],
           completedWorlds: const ['bosque_magico'],
-          totalPoints: 160,
-          totalStars: 6,
+          totalPoints: 190,
+          totalStars: 9,
           medals: const ['medalla_bosque_magico'],
         ),
       ),
@@ -45,9 +48,9 @@ void main() {
     );
 
     expect(find.text('Mi Biblioteca'), findsOneWidget);
-    expect(find.text('160'), findsOneWidget);
-    expect(find.text('6'), findsOneWidget);
-    expect(find.text('2 de 2 niveles'), findsOneWidget);
+    expect(find.text('190'), findsOneWidget);
+    expect(find.text('9'), findsOneWidget);
+    expect(find.text('3 de 3 niveles'), findsOneWidget);
     expect(find.text('Completado'), findsOneWidget);
 
     await tester.scrollUntilVisible(

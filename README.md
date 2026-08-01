@@ -82,8 +82,9 @@ Los contratos previstos para la integración son `GET /health`, `POST /transcrib
 La demostración está diseñada alrededor de una experiencia breve y completa:
 
 - un perfil local sin cuentas ni contraseñas;
-- un mundo funcional con dos niveles;
-- dos fases de lectura por nivel;
+- dos mundos funcionales: El bosque mágico (tres niveles) y La isla de las
+  nubes (tres niveles, mayor dificultad);
+- dos o tres fases de lectura por nivel;
 - cuentos, preguntas, respuestas esperadas y rúbricas predefinidos;
 - entrada por voz y revisión de la transcripción;
 - evaluación local con Gemma;

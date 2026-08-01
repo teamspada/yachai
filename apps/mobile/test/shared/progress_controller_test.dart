@@ -41,26 +41,40 @@ void main() {
       levelId: 'bosque_magico_nivel_02',
       phaseId: 'bosque_magico_nivel_02_fase_01',
     );
-    final world = await controller.completePhase(
+    final secondLevel = await controller.completePhase(
       worldId: 'bosque_magico',
       levelId: 'bosque_magico_nivel_02',
       phaseId: 'bosque_magico_nivel_02_fase_02',
+    );
+
+    expect(secondLevel.levelCompleted, isTrue);
+    expect(secondLevel.worldCompleted, isFalse);
+
+    await controller.completePhase(
+      worldId: 'bosque_magico',
+      levelId: 'bosque_magico_nivel_03',
+      phaseId: 'bosque_magico_nivel_03_fase_01',
+    );
+    final world = await controller.completePhase(
+      worldId: 'bosque_magico',
+      levelId: 'bosque_magico_nivel_03',
+      phaseId: 'bosque_magico_nivel_03_fase_02',
     );
 
     expect(world.levelCompleted, isTrue);
     expect(world.worldCompleted, isTrue);
     expect(world.medal?.medalTitle, 'Guardián del bosque');
-    expect(controller.state.totalStars, 6);
-    expect(controller.state.totalPoints, 160);
+    expect(controller.state.totalStars, 9);
+    expect(controller.state.totalPoints, 190);
     expect(controller.state.medals, ['medalla_bosque_magico']);
 
     final repeated = await controller.completePhase(
       worldId: 'bosque_magico',
-      levelId: 'bosque_magico_nivel_02',
-      phaseId: 'bosque_magico_nivel_02_fase_02',
+      levelId: 'bosque_magico_nivel_03',
+      phaseId: 'bosque_magico_nivel_03_fase_02',
     );
     expect(repeated.levelCompleted, isFalse);
     expect(repeated.worldCompleted, isFalse);
-    expect(controller.state.totalPoints, 160);
+    expect(controller.state.totalPoints, 190);
   });
 }
