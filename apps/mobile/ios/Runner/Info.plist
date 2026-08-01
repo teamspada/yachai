@@ -31,6 +31,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>YachAI usa la cámara para escanear la configuración del servidor local.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>YachAI se conecta al servidor educativo local de tu escuela.</string>
 	<key>NSMicrophoneUsageDescription</key>

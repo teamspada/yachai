@@ -24,6 +24,30 @@ En un teléfono físico, reemplaza `10.0.2.2` por la IP local del equipo que
 ejecuta `apps/edge-service`. Si el edge no está disponible, la sesión cambia a
 mocks y muestra un aviso; el botón **Reconectar** vuelve a comprobarlo.
 
+## Empaquetar el APK para una demo
+
+El APK puede incluir una dirección edge inicial. Esa dirección se usa
+automáticamente al abrir una fase:
+
+```bash
+flutter build apk --release \
+  --dart-define=YACHAI_API_MODE=edge \
+  --dart-define=YACHAI_EDGE_BASE_URL=http://192.168.1.50:8000
+```
+
+La persona que prepara la demo puede cambiarla sin recompilar desde **Perfil →
+Configurar servidor local**. Puede escribir la URL o escanear un QR cuyo
+contenido sea, por ejemplo, `http://192.168.1.50:8000`. La app prueba `/health`
+antes de guardar la dirección y la conserva localmente. También permite
+restaurar la dirección incluida en el APK.
+
+El teléfono y el equipo del edge deben estar en la misma red Wi-Fi. El edge
+debe escuchar fuera de `localhost`:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
 Para ejecutar la app deliberadamente sin el servidor local:
 
 ```bash

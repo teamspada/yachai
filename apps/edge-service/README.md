@@ -68,6 +68,23 @@ Documentación automática:
 - `http://localhost:8000/docs`
 - `http://localhost:8000/openapi.json`
 
+## QR para conectar el APK
+
+Abre `/setup` desde la IP local del equipo que ejecuta el edge, no desde
+`localhost`:
+
+```text
+http://192.168.1.50:8000/setup
+```
+
+La página muestra un QR con `http://192.168.1.50:8000`, la URL que debe usar el
+APK y el estado de Gemma, STT y TTS. Desde el APK entra a **Perfil → Configurar
+servidor local → Escanear QR del servidor**. También está disponible el SVG
+directo en `/setup/qr.svg`.
+
+El QR se genera localmente dentro del edge; no se envía la dirección a ningún
+servicio externo.
+
 ## Piper local
 
 Piper y la voz se instalan fuera del repositorio. Desde el entorno virtual:

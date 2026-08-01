@@ -63,7 +63,8 @@ Route<dynamic>? onGenerateRoute(
           worldId: args.worldId,
           levelId: args.levelId,
           phaseId: args.phaseId,
-          apiClient: learningApiClient ?? LearningSessionBootstrap.apiClient,
+          apiClient:
+              learningApiClient ?? LearningSessionBootstrap.createApiClient(),
           recorder: (recorderFactory ?? LearningSessionBootstrap.createRecorder)
               .call(),
           speaker: LearningSessionBootstrap.createSpeaker(),
