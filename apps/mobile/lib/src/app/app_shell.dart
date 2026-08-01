@@ -58,7 +58,7 @@ class _AppShellState extends State<AppShell> {
                   onTap: () => Navigator.of(context).pushNamed(AppRoutes.profile),
                   child: ProfileAvatar(
                     color: avatar.color,
-                    emoji: avatar.emoji,
+                    imageAsset: avatar.imageAsset,
                     size: 36,
                   ),
                 ),

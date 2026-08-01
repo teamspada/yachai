@@ -76,7 +76,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       onTap: () => setState(() => _selectedAvatarId = avatar.id),
                       child: ProfileAvatar(
                         color: avatar.color,
-                        emoji: avatar.emoji,
+                        imageAsset: avatar.imageAsset,
                         size: 64,
                         selected: _selectedAvatarId == avatar.id,
                       ),

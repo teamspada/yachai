@@ -39,7 +39,7 @@ void main() {
 
     expect(find.text('Mi perfil'), findsOneWidget);
     expect(find.text('Luna'), findsOneWidget);
-    expect(find.text('Cuy turquesa'), findsOneWidget);
+    expect(find.text('Llama turquesa'), findsOneWidget);
     expect(find.text('1 de agosto de 2026'), findsOneWidget);
 
     // La nota de privacidad va al final de la lista, fuera del viewport.
@@ -86,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controller.profile?.avatarId, 'yachi_purple');
-    expect(find.text('Mariposa lila'), findsOneWidget);
+    expect(find.text('Mono choro'), findsOneWidget);
   });
 
   testWidgets('cancelling discards the edits', (tester) async {

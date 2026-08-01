@@ -13,6 +13,9 @@ abstract final class YachaiColors {
   static const onPrimary = Color(0xFFFFFFFF);
   static const success = Color(0xFF4CAF50);
   static const accent = Color(0xFF9B5DE5);
+
+  /// Rojo andino, usado por el avatar del cóndor.
+  static const berry = Color(0xFFB23A3A);
 }
 
 ThemeData buildYachaiTheme() {

@@ -131,7 +131,7 @@ class _HeaderCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
         child: Column(
           children: [
-            ProfileAvatar(color: avatar.color, emoji: avatar.emoji, size: 104),
+            ProfileAvatar(color: avatar.color, imageAsset: avatar.imageAsset, size: 104),
             const SizedBox(height: 16),
             Text(
               name,
@@ -209,7 +209,7 @@ class _EditCard extends StatelessWidget {
                       onTap: () => onAvatarSelected(avatar.id),
                       child: ProfileAvatar(
                         color: avatar.color,
-                        emoji: avatar.emoji,
+                        imageAsset: avatar.imageAsset,
                         size: 60,
                         selected: selectedAvatarId == avatar.id,
                       ),

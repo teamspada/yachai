@@ -1,11 +1,11 @@
 {
-    "name": "mobile",
-    "short_name": "mobile",
+    "name": "YachAI",
+    "short_name": "YachAI",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#00B4D8",
     "theme_color": "#00B4D8",
-    "description": "A new Flutter project.",
+    "description": "YachAI, tu compañero para practicar comprensión lectora.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
