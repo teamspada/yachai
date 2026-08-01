@@ -1,4 +1,5 @@
 import '../../core/audio/feedback_speaker.dart';
+import '../../core/audio/native_tts_engine.dart';
 import '../../core/audio/recorder.dart';
 import '../../core/networking/edge_api_client.dart';
 import '../../core/networking/learning_api_client.dart';
@@ -14,8 +15,14 @@ abstract final class LearningSessionBootstrap {
   static AnswerRecorder createRecorder() => DeviceAnswerRecorder();
 
   static FeedbackSpeaker createSpeaker() {
-    if (apiMode != 'edge') return const NoopFeedbackSpeaker();
-    return EdgeFeedbackSpeaker(baseUrl: edgeBaseUrl);
+    final nativeSpeaker = NativeFeedbackSpeaker(
+      engine: FlutterNativeTtsEngine(),
+    );
+    if (apiMode != 'edge') return nativeSpeaker;
+    return FallbackFeedbackSpeaker(
+      primary: nativeSpeaker,
+      fallback: EdgeFeedbackSpeaker(baseUrl: edgeBaseUrl),
+    );
   }
 
   static LearningApiClient _createApiClient() {
