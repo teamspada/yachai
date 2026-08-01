@@ -33,6 +33,10 @@ class _PhaseScreenState extends State<PhaseScreen> {
   late final SessionController _controller;
   final _transcriptController = TextEditingController();
   final _transcriptFocus = FocusNode();
+  final _sessionScrollController = ScrollController();
+  final _transcriptKey = GlobalKey();
+  final _feedbackKey = GlobalKey();
+  LearningSessionStatus? _lastStatus;
 
   @override
   void initState() {
@@ -47,6 +51,23 @@ class _PhaseScreenState extends State<PhaseScreen> {
   }
 
   void _onSessionChanged() {
+    final previousStatus = _lastStatus;
+    final currentStatus = _controller.status;
+    final shouldRevealTranscript =
+        previousStatus != null &&
+        currentStatus == LearningSessionStatus.reviewing &&
+        previousStatus != LearningSessionStatus.reviewing &&
+        _controller.transcript.trim().isNotEmpty;
+    final shouldRevealFeedback =
+        previousStatus != null &&
+        currentStatus == LearningSessionStatus.feedback &&
+        previousStatus != LearningSessionStatus.feedback &&
+        _controller.evaluation != null;
+    _lastStatus = currentStatus;
+
+    if (shouldRevealTranscript || shouldRevealFeedback) {
+      _transcriptFocus.unfocus();
+    }
     if (_transcriptController.text != _controller.transcript &&
         !_transcriptFocus.hasFocus) {
       _transcriptController.value = TextEditingValue(
@@ -56,7 +77,37 @@ class _PhaseScreenState extends State<PhaseScreen> {
         ),
       );
     }
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (shouldRevealTranscript) {
+      _revealResult(_transcriptKey);
+    } else if (shouldRevealFeedback) {
+      _revealResult(_feedbackKey);
+    }
+  }
+
+  void _revealResult(GlobalKey targetKey) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final targetContext = targetKey.currentContext;
+      if (targetContext == null) return;
+      Scrollable.ensureVisible(
+        targetContext,
+        alignment: 0.08,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  void _startRecording() {
+    _transcriptFocus.unfocus();
+    _controller.startRecording();
+  }
+
+  void _evaluateAnswer() {
+    _transcriptFocus.unfocus();
+    _controller.evaluateAnswer();
   }
 
   @override
@@ -66,6 +117,7 @@ class _PhaseScreenState extends State<PhaseScreen> {
       ..dispose();
     _transcriptController.dispose();
     _transcriptFocus.dispose();
+    _sessionScrollController.dispose();
     super.dispose();
   }
 
@@ -106,6 +158,7 @@ class _PhaseScreenState extends State<PhaseScreen> {
       body: SafeArea(
         top: false,
         child: ListView(
+          controller: _sessionScrollController,
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             Semantics(
@@ -142,26 +195,36 @@ class _PhaseScreenState extends State<PhaseScreen> {
               isFollowUp: _controller.attempt > 1,
             ),
             const SizedBox(height: 18),
-            _RecordingArea(controller: _controller),
+            _RecordingArea(
+              controller: _controller,
+              onStartRecording: _startRecording,
+            ),
             if (_controller.errorMessage != null) ...[
               const SizedBox(height: 14),
               _ErrorCard(message: _controller.errorMessage!),
             ],
-            if (_shouldShowTranscript) ...[
-              const SizedBox(height: 20),
-              _TranscriptCard(
+            const SizedBox(height: 20),
+            KeyedSubtree(
+              key: _transcriptKey,
+              child: _TranscriptCard(
                 controller: _transcriptController,
                 focusNode: _transcriptFocus,
-                enabled: _controller.status != LearningSessionStatus.evaluating,
+                enabled:
+                    _controller.status != LearningSessionStatus.recording &&
+                    _controller.status != LearningSessionStatus.transcribing &&
+                    _controller.status != LearningSessionStatus.evaluating,
                 onChanged: _controller.updateTranscript,
-                onEvaluate: _controller.evaluateAnswer,
+                onEvaluate: _evaluateAnswer,
                 evaluating:
                     _controller.status == LearningSessionStatus.evaluating,
               ),
-            ],
+            ),
             if (_controller.evaluation != null) ...[
               const SizedBox(height: 20),
-              _FeedbackCard(evaluation: _controller.evaluation!),
+              KeyedSubtree(
+                key: _feedbackKey,
+                child: _FeedbackCard(evaluation: _controller.evaluation!),
+              ),
               const SizedBox(height: 16),
               if (_controller.canAdvance)
                 FilledButton.icon(
@@ -183,11 +246,6 @@ class _PhaseScreenState extends State<PhaseScreen> {
       ),
     );
   }
-
-  bool get _shouldShowTranscript =>
-      _controller.transcript.isNotEmpty ||
-      _controller.status == LearningSessionStatus.reviewing ||
-      _controller.status == LearningSessionStatus.evaluating;
 }
 
 class _PhaseImage extends StatelessWidget {
@@ -343,9 +401,13 @@ class _QuestionCard extends StatelessWidget {
 }
 
 class _RecordingArea extends StatelessWidget {
-  const _RecordingArea({required this.controller});
+  const _RecordingArea({
+    required this.controller,
+    required this.onStartRecording,
+  });
 
   final SessionController controller;
+  final VoidCallback onStartRecording;
 
   @override
   Widget build(BuildContext context) {
@@ -395,7 +457,7 @@ class _RecordingArea extends StatelessWidget {
 
     return Center(
       child: FilledButton.icon(
-        onPressed: controller.startRecording,
+        onPressed: onStartRecording,
         icon: const Icon(Icons.mic_rounded, size: 28),
         label: Text(
           controller.attempt > 1 ? 'Responder la pista' : 'Grabar mi respuesta',
@@ -429,11 +491,13 @@ class _TranscriptCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Esto entendimos',
+            'Escribe o graba tu respuesta',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),
-          const Text('Puedes corregir el texto antes de enviarlo.'),
+          const Text(
+            'Puedes escribirla aquí o usar el micrófono. También puedes editarla antes de enviarla.',
+          ),
           const SizedBox(height: 14),
           TextField(
             controller: controller,
@@ -452,7 +516,7 @@ class _TranscriptCard extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              onPressed: evaluating ? null : onEvaluate,
+              onPressed: enabled && !evaluating ? onEvaluate : null,
               icon: evaluating
                   ? const SizedBox.square(
                       dimension: 20,
