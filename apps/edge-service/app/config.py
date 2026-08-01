@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,6 +25,14 @@ class Settings(BaseSettings):
     stt_compute_type: str = "int8"
     max_audio_bytes: int = Field(default=15 * 1024 * 1024, gt=0)
 
+    tts_backend: str = "piper"
+    tts_voice: str = "yachi-es"
+    tts_language: str = "es"
+    tts_max_text_chars: int = Field(default=1000, gt=0, le=5000)
+    piper_model_path: Path | None = None
+    piper_config_path: Path | None = None
+    piper_use_cuda: bool = False
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -33,6 +42,14 @@ class Settings(BaseSettings):
     @property
     def normalized_ollama_base_url(self) -> str:
         return self.ollama_base_url.rstrip("/")
+
+    @property
+    def resolved_piper_config_path(self) -> Path | None:
+        if self.piper_config_path is not None:
+            return self.piper_config_path
+        if self.piper_model_path is None:
+            return None
+        return Path(f"{self.piper_model_path}.json")
 
 
 @lru_cache
