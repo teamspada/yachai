@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../core/widgets/coming_soon_screen.dart';
 import '../core/widgets/profile_avatar.dart';
 import '../core/widgets/yachai_logo.dart';
 import '../features/home/home_screen.dart';
+import '../features/library/library_screen.dart';
 import '../features/onboarding/avatar_catalog.dart';
 import '../features/onboarding/profile_scope.dart';
 import '../features/route/world_selector_screen.dart';
@@ -30,10 +30,7 @@ class _AppShellState extends State<AppShell> {
     final tabs = [
       HomeScreen(onContinue: () => _goToTab(1)),
       const WorldSelectorScreen(),
-      const ComingSoonScreen(
-        title: 'Biblioteca',
-        message: 'Aquí verás tus mundos completados, estrellas y medallas.',
-      ),
+      const LibraryScreen(),
     ];
 
     return Scaffold(
@@ -71,9 +68,15 @@ class _AppShellState extends State<AppShell> {
         currentIndex: _selectedIndex,
         onTap: _goToTab,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Inicio'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_rounded),
+            label: 'Inicio',
+          ),
           BottomNavigationBarItem(icon: Icon(Icons.map_rounded), label: 'Ruta'),
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book_rounded), label: 'Biblioteca'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.menu_book_rounded),
+            label: 'Biblioteca',
+          ),
         ],
       ),
     );

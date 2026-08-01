@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../core/audio/recorder.dart';
+import '../core/networking/learning_api_client.dart';
 import '../features/onboarding/profile_setup_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/learning_session/learning_session_bootstrap.dart';
+import '../features/learning_session/learning_session_route_screen.dart';
 import '../features/route/level_screen.dart';
-import '../features/route/phase_mock_screen.dart';
 import '../features/route/route_models.dart';
 import '../features/route/world_map_screen.dart';
 import '../features/route/world_selector_screen.dart';
@@ -22,13 +25,17 @@ abstract final class AppRoutes {
 }
 
 Map<String, WidgetBuilder> buildAppRoutes() => {
-      AppRoutes.welcome: (_) => const WelcomeScreen(),
-      AppRoutes.profileSetup: (_) => const ProfileSetupScreen(),
-      AppRoutes.shell: (_) => const AppShell(),
-      AppRoutes.profile: (_) => const ProfileScreen(),
-    };
+  AppRoutes.welcome: (_) => const WelcomeScreen(),
+  AppRoutes.profileSetup: (_) => const ProfileSetupScreen(),
+  AppRoutes.shell: (_) => const AppShell(),
+  AppRoutes.profile: (_) => const ProfileScreen(),
+};
 
-Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+Route<dynamic>? onGenerateRoute(
+  RouteSettings settings, {
+  LearningApiClient? learningApiClient,
+  AnswerRecorder Function()? recorderFactory,
+}) {
   switch (settings.name) {
     case AppRoutes.route:
       return MaterialPageRoute(
@@ -45,19 +52,21 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       final args = settings.arguments as LevelArgs;
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) => LevelScreen(
-          worldId: args.worldId,
-          levelId: args.levelId,
-        ),
+        builder: (_) =>
+            LevelScreen(worldId: args.worldId, levelId: args.levelId),
       );
     case AppRoutes.phase:
       final args = settings.arguments as PhaseArgs;
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) => PhaseMockScreen(
+        builder: (_) => LearningSessionRouteScreen(
           worldId: args.worldId,
           levelId: args.levelId,
           phaseId: args.phaseId,
+          apiClient: learningApiClient ?? LearningSessionBootstrap.apiClient,
+          recorder: (recorderFactory ?? LearningSessionBootstrap.createRecorder)
+              .call(),
+          speaker: LearningSessionBootstrap.createSpeaker(),
         ),
       );
   }

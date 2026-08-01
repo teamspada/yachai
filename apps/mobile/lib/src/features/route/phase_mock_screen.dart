@@ -107,10 +107,7 @@ class _PhaseMockScreenState extends State<PhaseMockScreen> {
             Text(
               medal.medalTitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
@@ -136,8 +133,11 @@ class _PhaseMockScreenState extends State<PhaseMockScreen> {
     final content = ContentRepository.instance;
     final world = content.worldById(widget.worldId);
     final level = content.levelById(widget.worldId, widget.levelId);
-    final phase =
-        content.phaseById(widget.worldId, widget.levelId, widget.phaseId);
+    final phase = content.phaseById(
+      widget.worldId,
+      widget.levelId,
+      widget.phaseId,
+    );
     final theme = themeForWorld(Theme.of(context), world.theme);
 
     return Theme(
@@ -202,7 +202,9 @@ class _PhaseMockScreenState extends State<PhaseMockScreen> {
     switch (_step) {
       case _PhaseStep.reading:
         return [
-          YachiBubble(message: 'Lee con calma y cuando estés listo, ¡cuéntame!'),
+          YachiBubble(
+            message: 'Lee con calma y cuando estés listo, ¡cuéntame!',
+          ),
         ];
       case _PhaseStep.recording:
         return [

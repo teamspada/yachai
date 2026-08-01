@@ -9,7 +9,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('welcome -> create profile -> shell with working tabs', (tester) async {
+  testWidgets('welcome -> create profile -> shell with working tabs', (
+    tester,
+  ) async {
     await tester.pumpWidget(const YachAiApp());
     await tester.pumpAndSettle();
 
@@ -42,9 +44,15 @@ void main() {
     await tester.tap(find.text('Continuar'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.map_rounded), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.menu_book_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Mi Biblioteca'), findsOneWidget);
   });
 
-  testWidgets('a saved profile skips the welcome screen on next launch', (tester) async {
+  testWidgets('a saved profile skips the welcome screen on next launch', (
+    tester,
+  ) async {
     await tester.pumpWidget(const YachAiApp());
     await tester.pumpAndSettle();
     await tester.tap(find.text('Comenzar'));

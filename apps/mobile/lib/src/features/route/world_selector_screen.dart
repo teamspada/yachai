@@ -31,15 +31,51 @@ class WorldSelectorScreen extends StatelessWidget {
               const SizedBox(height: 20),
               for (final world in content.worlds) ...[
                 _WorldCard(world: world),
-                const SizedBox(height: 16),
+                const SizedBox(height: 22),
               ],
               for (final preview in content.previews) ...[
                 _PreviewCard(preview: preview),
-                const SizedBox(height: 16),
+                const SizedBox(height: 22),
               ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Card con relieve 2.5D: un "canto" inferior duro (sombra sin blur) que da
+/// grosor de ficha, más una sombra ambiental suave que la despega del fondo.
+class _ReliefCard extends StatelessWidget {
+  const _ReliefCard({required this.edgeColor, required this.child, this.onTap});
+
+  final Color edgeColor;
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          // Canto inferior: duro, del color del mundo.
+          BoxShadow(color: edgeColor, offset: const Offset(0, 6)),
+          // Sombra ambiental.
+          const BoxShadow(
+            color: Colors.black12,
+            offset: Offset(0, 12),
+            blurRadius: 16,
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+        clipBehavior: Clip.antiAlias,
+        child: onTap == null ? child : InkWell(onTap: onTap, child: child),
       ),
     );
   }
@@ -53,63 +89,63 @@ class _WorldCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = ProgressController.instance;
-    final completedLevels =
-        world.levels.where((l) => progress.isLevelCompleted(l.id)).length;
+    final completedLevels = world.levels
+        .where((l) => progress.isLevelCompleted(l.id))
+        .length;
 
-    return Card(
-      child: InkWell(
-        onTap: () => Navigator.pushNamed(
-          context,
-          AppRoutes.world,
-          arguments: WorldMapArgs(worldId: world.id),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Image.asset(
-              contentAsset(world.coverImage),
-              height: 150,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          world.title,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+    return _ReliefCard(
+      edgeColor: Color.lerp(world.theme.primaryColor, Colors.black, 0.15)!,
+      onTap: () => Navigator.pushNamed(
+        context,
+        AppRoutes.world,
+        arguments: WorldMapArgs(worldId: world.id),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset(
+            contentAsset(world.coverImage),
+            height: 150,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        world.title,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      Chip(
-                        label: Text(
-                          '$completedLevels/${world.levels.length} niveles',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
+                    ),
+                    Chip(
+                      label: Text(
+                        '$completedLevels/${world.levels.length} niveles',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                         ),
-                        backgroundColor: world.theme.secondaryColor,
-                        side: BorderSide.none,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    world.description,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
-              ),
+                      backgroundColor: world.theme.secondaryColor,
+                      side: BorderSide.none,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  world.description,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -122,15 +158,32 @@ class _PreviewCard extends StatelessWidget {
 
   /// Matriz que convierte a escala de grises (mundo aún no disponible).
   static const _grayscale = ColorFilter.matrix(<double>[
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0.2126, 0.7152, 0.0722, 0, 0,
-    0, 0, 0, 1, 0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
   ]);
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return _ReliefCard(
+      edgeColor: const Color(0xFFB0BEC5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -152,8 +205,11 @@ class _PreviewCard extends StatelessWidget {
                   color: Colors.black.withValues(alpha: 0.45),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.lock_rounded,
-                    color: Colors.white, size: 28),
+                child: const Icon(
+                  Icons.lock_rounded,
+                  color: Colors.white,
+                  size: 28,
+                ),
               ),
             ],
           ),
@@ -165,8 +221,8 @@ class _PreviewCard extends StatelessWidget {
                 Text(
                   preview.title,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -176,8 +232,11 @@ class _PreviewCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.lock_outline_rounded,
-                        size: 16, color: Colors.black45),
+                    const Icon(
+                      Icons.lock_outline_rounded,
+                      size: 16,
+                      color: Colors.black45,
+                    ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(

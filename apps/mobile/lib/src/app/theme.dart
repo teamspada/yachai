@@ -42,6 +42,7 @@ ThemeData buildYachaiTheme() {
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: true,
       foregroundColor: YachaiColors.textDark,
       titleTextStyle: TextStyle(

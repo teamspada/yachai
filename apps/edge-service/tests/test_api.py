@@ -155,6 +155,80 @@ def test_invalid_model_output_is_a_non_retryable_502(content: str) -> None:
     assert response.json()["error"]["request_id"].startswith("request-")
 
 
+@pytest.mark.parametrize(
+    ("score", "level", "extra"),
+    [
+        ("Correcta", "correct", {}),
+        ("Parcialmente Correcto", "partial", {"analysis": {"criteria_met": []}}),
+        ("Incorrecto", "incorrect", {"criteria_met": []}),
+    ],
+)
+def test_evaluate_normalizes_known_ollama_legacy_shape(
+    score: str,
+    level: str,
+    extra: dict,
+) -> None:
+    content = json.dumps(
+        {
+            "score": score,
+            "feedback": "La respuesta fue evaluada.",
+            **extra,
+        }
+    )
+    app = create_app(
+        Settings(),
+        ollama_client=FakeOllamaClient(content),
+        stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
+    )
+
+    with TestClient(app) as client:
+        response = client.post("/evaluate", json=evaluation_payload())
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["comprehension_level"] == level
+    assert body["show_answer"] is False
+    if level == "correct":
+        assert body["next_question"] is None
+    else:
+        assert isinstance(body["next_question"], str)
+    assert body["progression"] == {
+        "phase_completed": level == "correct",
+        "can_advance": level == "correct",
+    }
+    assert body["reward"] == {
+        "stars_awarded": 1 if level == "correct" else 0,
+        "points_awarded": 10 if level == "correct" else 0,
+    }
+
+
+def test_evaluate_adds_follow_up_when_model_omits_non_correct_guidance() -> None:
+    content = json.dumps(
+        {
+            "comprehension_level": "incorrect",
+            "evidence": "La respuesta no está respaldada por la lectura.",
+            "feedback": "Revisa la lectura.",
+            "next_question": None,
+            "show_answer": False,
+        }
+    )
+    app = create_app(
+        Settings(),
+        ollama_client=FakeOllamaClient(content),
+        stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
+    )
+
+    with TestClient(app) as client:
+        response = client.post("/evaluate", json=evaluation_payload())
+
+    assert response.status_code == 200
+    assert response.json()["next_question"] == (
+        "¿Qué detalle de la lectura te ayuda a responder la pregunta?"
+    )
+
+
 class ErrorOllamaClient:
     async def generate_evaluation(self, prompt: str, output_schema: dict) -> str:
         raise EdgeError(
