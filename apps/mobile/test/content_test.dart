@@ -12,19 +12,28 @@ void main() {
         .map((w) => World.fromJson(w as Map<String, dynamic>))
         .toList();
 
-    expect(worlds, hasLength(1));
+    expect(worlds, hasLength(2));
     final bosque = worlds.first;
     expect(bosque.id, 'bosque_magico');
-    expect(bosque.levels, hasLength(2));
+    expect(bosque.levels, hasLength(3));
     expect(bosque.levels.first.phases, hasLength(2));
     expect(bosque.completionReward.medalId, 'medalla_bosque_magico');
 
-    for (final level in bosque.levels) {
-      for (final phase in level.phases) {
-        expect(phase.expectedAnswer, isNotEmpty);
-        expect(phase.evaluationCriteria, isNotEmpty);
-        expect(phase.hint, isNotEmpty);
-        expect(phase.ttsText, isNotEmpty);
+    final isla = worlds[1];
+    expect(isla.id, 'isla_de_las_nubes');
+    expect(isla.levels, hasLength(3));
+    expect(isla.levels.first.phases, hasLength(3));
+    expect(isla.targetGrade, greaterThan(bosque.targetGrade));
+    expect(isla.completionReward.medalId, 'medalla_isla_de_las_nubes');
+
+    for (final world in worlds) {
+      for (final level in world.levels) {
+        for (final phase in level.phases) {
+          expect(phase.expectedAnswer, isNotEmpty);
+          expect(phase.evaluationCriteria, isNotEmpty);
+          expect(phase.hint, isNotEmpty);
+          expect(phase.ttsText, isNotEmpty);
+        }
       }
     }
   });
@@ -36,7 +45,7 @@ void main() {
         .map((w) => WorldPreview.fromJson(w as Map<String, dynamic>))
         .toList();
 
-    expect(previews, hasLength(2));
+    expect(previews, hasLength(1));
     expect(previews.every((p) => !p.available), isTrue);
   });
 

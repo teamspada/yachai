@@ -44,6 +44,28 @@ class MockLearningApiClient implements LearningApiClient {
         'Las ramas comenzaron a brillar durante la noche.',
       'bosque_magico_nivel_02_fase_02' =>
         'Nina y sus amigos prometieron cuidar juntos el bosque.',
+      'bosque_magico_nivel_03_fase_01' =>
+        'Llegaron cientos de luciérnagas al bosque.',
+      'bosque_magico_nivel_03_fase_02' =>
+        'Las luciérnagas daban las gracias y se despedían.',
+      'isla_de_las_nubes_nivel_01_fase_01' =>
+        'Nina descubrió un puente de nubes frente a ella.',
+      'isla_de_las_nubes_nivel_01_fase_02' =>
+        'Apareció porque Nina cuidó el bosque y su brillo abrió el camino.',
+      'isla_de_las_nubes_nivel_01_fase_03' =>
+        'Nos muestra que Nina fue valiente y venció su miedo.',
+      'isla_de_las_nubes_nivel_02_fase_01' =>
+        'Cada flor guardaba una gota de agua gigante.',
+      'isla_de_las_nubes_nivel_02_fase_02' =>
+        'Porque el viento se quedó dormido y sin su soplido no se abren.',
+      'isla_de_las_nubes_nivel_02_fase_03' =>
+        'La lluvia del jardín es la que riega el bosque de Nina.',
+      'isla_de_las_nubes_nivel_03_fase_01' =>
+        'El viento dormía en una cueva escondida entre nubes grises.',
+      'isla_de_las_nubes_nivel_03_fase_02' =>
+        'Lo despertaron cantando juntos una canción suave.',
+      'isla_de_las_nubes_nivel_03_fase_03' =>
+        'Comprendió que el cielo y la tierra se cuidan el uno al otro.',
       _ => 'Respondí la pregunta usando lo que comprendí de la lectura.',
     };
 

@@ -1,22 +1,13 @@
 {
   "worlds": [
     {
-      "id": "isla_de_las_nubes",
-      "title": "La isla de las nubes",
-      "description": "Un viaje por una isla que flota sobre el cielo.",
-      "available": false,
-      "cover_image": "images/worlds/isla_de_las_nubes/cover.png",
-      "levels_count": 3,
-      "unlock_requirement": "Completa El bosque mágico"
-    },
-    {
       "id": "valle_de_los_colibries",
       "title": "El valle de los colibríes",
       "description": "Una historia sobre la amistad y el cuidado de la naturaleza.",
       "available": false,
       "cover_image": "images/worlds/valle_de_los_colibries/cover.png",
       "levels_count": 3,
-      "unlock_requirement": "Próximamente"
+      "unlock_requirement": "Completa La isla de las nubes"
     }
   ]
 }
