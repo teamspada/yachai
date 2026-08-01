@@ -45,7 +45,7 @@ class AudioPlayerOutput implements AudioOutput {
   Future<void> play(Uint8List bytes) async {
     await _player.stop();
     await _player.setReleaseMode(ReleaseMode.stop);
-    await _player.play(BytesSource(bytes));
+    await _player.play(BytesSource(bytes, mimeType: 'audio/wav'));
   }
 
   @override
