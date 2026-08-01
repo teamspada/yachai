@@ -59,8 +59,14 @@ lib/src/features/learning_session/ fase real, STT y evaluación
   completada después de una evaluación exitosa.
 - **Gemma/STT**: `LearningSessionRouteScreen` transforma el contenido cargado
   por `ContentRepository` al contrato de `/transcribe` y `/evaluate`.
-- **TTS**: en modo edge, `FeedbackSpeaker` llama automáticamente a `/speak` y
-  reproduce el WAV de Piper. El feedback textual funciona aunque TTS no esté
-  disponible.
+- **TTS**: Android e iOS usan primero la voz nativa del dispositivo. La app
+  prioriza una voz local `es-PE`, luego `es-MX`, `es-ES` y finalmente cualquier
+  variante de español. En Android se ignoran las voces que requieren conexión.
+  Si la voz nativa falla y la app está en modo edge, `FeedbackSpeaker` llama a
+  `/speak` y reproduce el WAV de Piper. El feedback textual permanece visible
+  aunque ambos sintetizadores fallen.
+- **Voces Android**: para usar TTS completamente offline, instala una voz en
+  español desde **Ajustes → Accesibilidad → Texto a voz → Instalar datos de
+  voz**. La ubicación exacta puede variar según el fabricante.
 - **Arte**: los PNG son placeholders de `tools/generate_placeholders.py`. El
   arte final puede reemplazarlos conservando las mismas rutas.
