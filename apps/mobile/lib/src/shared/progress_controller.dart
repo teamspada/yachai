@@ -123,6 +123,25 @@ class ProgressController extends ChangeNotifier {
     return null;
   }
 
+  /// Actualiza la racha de días seguidos comparando el día de la última
+  /// actividad con hoy. Debe llamarse **antes** de pisar [ProgressState.updatedAt],
+  /// que es de dónde sale la fecha de la actividad anterior.
+  void _updateStreak() {
+    final today = _dayOnly(DateTime.now());
+    final lastActive = _dayOnly(_state.updatedAt);
+    final daysApart = today.difference(lastActive).inDays;
+
+    if (_state.streakDays == 0 || daysApart > 1) {
+      _state.streakDays = 1;
+    } else if (daysApart == 1) {
+      _state.streakDays += 1;
+    }
+    // daysApart == 0: ya practicó hoy, la racha se mantiene.
+  }
+
+  static DateTime _dayOnly(DateTime value) =>
+      DateTime(value.year, value.month, value.day);
+
   Future<PhaseCompletionResult> completePhase({
     required String worldId,
     required String levelId,
@@ -169,6 +188,7 @@ class ProgressController extends ChangeNotifier {
       pointsEarned += medal.points;
     }
 
+    _updateStreak();
     _state.updatedAt = DateTime.now();
     await _repository.save(_state);
     notifyListeners();

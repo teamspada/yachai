@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/src/shared/content_repository.dart';
+import 'package:mobile/src/shared/models/progress_state.dart';
 import 'package:mobile/src/shared/progress_controller.dart';
 
 void main() {
@@ -62,5 +63,55 @@ void main() {
     expect(repeated.levelCompleted, isFalse);
     expect(repeated.worldCompleted, isFalse);
     expect(controller.state.totalPoints, 160);
+  });
+
+  group('racha de días seguidos', () {
+    Future<ProgressController> controllerLastActive({
+      required int daysAgo,
+      required int streakDays,
+    }) async {
+      final controller = ProgressController(
+        repository: InMemoryProgressRepository(
+          initialState: ProgressState(
+            profileId: 'profile_demo_01',
+            streakDays: streakDays,
+            updatedAt: DateTime.now().subtract(Duration(days: daysAgo)),
+          ),
+        ),
+      );
+      await controller.load();
+      return controller;
+    }
+
+    Future<void> completeOnePhase(ProgressController controller) =>
+        controller.completePhase(
+          worldId: 'bosque_magico',
+          levelId: 'bosque_magico_nivel_01',
+          phaseId: 'bosque_magico_nivel_01_fase_01',
+        );
+
+    test('la primera actividad arranca la racha en 1', () async {
+      final controller = await controllerLastActive(daysAgo: 0, streakDays: 0);
+      await completeOnePhase(controller);
+      expect(controller.state.streakDays, 1);
+    });
+
+    test('practicar al día siguiente la incrementa', () async {
+      final controller = await controllerLastActive(daysAgo: 1, streakDays: 1);
+      await completeOnePhase(controller);
+      expect(controller.state.streakDays, 2);
+    });
+
+    test('practicar otra vez el mismo día la mantiene', () async {
+      final controller = await controllerLastActive(daysAgo: 0, streakDays: 4);
+      await completeOnePhase(controller);
+      expect(controller.state.streakDays, 4);
+    });
+
+    test('un hueco de varios días la reinicia', () async {
+      final controller = await controllerLastActive(daysAgo: 3, streakDays: 7);
+      await completeOnePhase(controller);
+      expect(controller.state.streakDays, 1);
+    });
   });
 }

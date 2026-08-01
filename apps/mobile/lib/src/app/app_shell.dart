@@ -28,7 +28,10 @@ class _AppShellState extends State<AppShell> {
     final avatar = profile == null ? null : avatarById(profile.avatarId);
 
     final tabs = [
-      HomeScreen(onContinue: () => _goToTab(1)),
+      HomeScreen(
+        onOpenRoute: () => _goToTab(1),
+        onOpenLibrary: () => _goToTab(2),
+      ),
       const WorldSelectorScreen(),
       const LibraryScreen(),
     ];

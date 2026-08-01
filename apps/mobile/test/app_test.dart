@@ -30,7 +30,7 @@ void main() {
     await tester.tap(find.text('Crear perfil'));
     await tester.pumpAndSettle();
 
-    expect(find.text('¡Hola, Luna!'), findsOneWidget);
+    expect(find.textContaining('¡Hola, Luna!'), findsOneWidget);
     expect(find.byIcon(Icons.home_rounded), findsOneWidget);
     expect(find.byIcon(Icons.map_rounded), findsOneWidget);
     expect(find.byIcon(Icons.menu_book_rounded), findsOneWidget);
@@ -41,7 +41,9 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.home_rounded));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continuar'));
+    // Sin contenido cargado en este test no hay nivel pendiente, así que el
+    // CTA cae al tab Ruta en vez de abrir un nivel.
+    await tester.tap(find.text('¡Empezar!'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.map_rounded), findsOneWidget);
 
@@ -67,7 +69,7 @@ void main() {
     await tester.pumpWidget(const YachAiApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('¡Hola, Luna!'), findsOneWidget);
+    expect(find.textContaining('¡Hola, Luna!'), findsOneWidget);
     expect(find.text('Comenzar'), findsNothing);
   });
 }
