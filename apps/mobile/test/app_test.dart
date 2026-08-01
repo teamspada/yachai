@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/src/app/app.dart';
+import 'package:mobile/src/core/widgets/profile_avatar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('welcome -> create profile -> shell with working tabs', (tester) async {
+    await tester.pumpWidget(const YachAiApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('YachAI'), findsOneWidget);
+    expect(find.text('Comenzar'), findsOneWidget);
+
+    await tester.tap(find.text('Comenzar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('¿Cómo te llamas?'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Luna');
+    await tester.tap(find.byType(ProfileAvatar).first);
+    await tester.pump();
+    await tester.ensureVisible(find.text('Crear perfil'));
+    await tester.tap(find.text('Crear perfil'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('¡Hola, Luna!'), findsOneWidget);
+    expect(find.byIcon(Icons.home_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.map_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.menu_book_rounded), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.map_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Ruta'), findsWidgets);
+
+    await tester.tap(find.byIcon(Icons.home_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.map_rounded), findsOneWidget);
+  });
+
+  testWidgets('a saved profile skips the welcome screen on next launch', (tester) async {
+    await tester.pumpWidget(const YachAiApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Comenzar'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Luna');
+    await tester.tap(find.byType(ProfileAvatar).first);
+    await tester.pump();
+    await tester.ensureVisible(find.text('Crear perfil'));
+    await tester.tap(find.text('Crear perfil'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const YachAiApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('¡Hola, Luna!'), findsOneWidget);
+    expect(find.text('Comenzar'), findsNothing);
+  });
+}

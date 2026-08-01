@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "yachai-mobile-web",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\anjal\\projects 202620\\yachai\\apps\\mobile'; flutter run -d chrome --web-port 5959"
+      ],
+      "port": 5959
+    }
+  ]
+}
