@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../shared/widgets/star_row.dart';
 import '../route_models.dart';
 
-/// Nodo circular de nivel en el mapa (72 px): candado si está bloqueado,
-/// número con pulso si está disponible, check + estrellas si está completo.
+/// Nodo circular de nivel en el mapa (72 px), con volumen 2.5D: una "cara
+/// lateral" oscura debajo de la cara superior (iluminada desde arriba a la
+/// izquierda) le da grosor de ficha; al presionarlo, la cara superior baja
+/// como un botón físico.
 class LevelNode extends StatefulWidget {
   const LevelNode({
     super.key,
@@ -17,6 +19,9 @@ class LevelNode extends StatefulWidget {
   });
 
   static const double diameter = 72;
+
+  /// Grosor de la ficha (desplazamiento de la cara lateral).
+  static const double depth = 7;
 
   final int order;
   final String title;
@@ -37,6 +42,8 @@ class _LevelNodeState extends State<LevelNode>
     lowerBound: 0.96,
     upperBound: 1.06,
   );
+
+  bool _pressed = false;
 
   @override
   void initState() {
@@ -70,63 +77,96 @@ class _LevelNodeState extends State<LevelNode>
 
     final (Color fill, Widget center) = switch (widget.status) {
       LevelNodeStatus.locked => (
-          const Color(0xFFBDBDBD),
-          const Icon(Icons.lock_rounded, color: Colors.white, size: 28),
-        ),
+        const Color(0xFFBDBDBD),
+        const Icon(Icons.lock_rounded, color: Colors.white, size: 28),
+      ),
       LevelNodeStatus.unlocked => (
-          scheme.primary,
-          Text(
-            '${widget.order}',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 26,
-              fontWeight: FontWeight.w700,
-            ),
+        scheme.primary,
+        Text(
+          '${widget.order}',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
           ),
         ),
+      ),
       LevelNodeStatus.completed => (
-          scheme.primary,
-          const Icon(Icons.check_rounded, color: Colors.white, size: 34),
-        ),
+        scheme.primary,
+        const Icon(Icons.check_rounded, color: Colors.white, size: 34),
+      ),
     };
 
-    final node = Container(
-      width: LevelNode.diameter,
-      height: LevelNode.diameter,
-      decoration: BoxDecoration(
-        color: fill,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 4),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black26,
-            blurRadius: 6,
-            offset: Offset(0, 3),
+    const d = LevelNode.diameter;
+    const depth = LevelNode.depth;
+    final side = Color.lerp(fill, Colors.black, 0.38)!;
+    final lit = Color.lerp(fill, Colors.white, 0.38)!;
+    final pressOffset = _pressed ? depth * 0.7 : 0.0;
+
+    final node = SizedBox(
+      width: d,
+      height: d + depth,
+      child: Stack(
+        children: [
+          // Cara lateral: el grosor de la ficha.
+          Positioned(
+            top: depth,
+            child: Container(
+              width: d,
+              height: d,
+              decoration: BoxDecoration(color: side, shape: BoxShape.circle),
+            ),
+          ),
+          // Cara superior, iluminada desde arriba a la izquierda.
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 70),
+            top: pressOffset,
+            child: Container(
+              width: d,
+              height: d,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  center: const Alignment(-0.35, -0.45),
+                  radius: 1.15,
+                  colors: [lit, fill, side],
+                  stops: const [0.0, 0.72, 1.0],
+                ),
+                border: Border.all(color: Colors.white, width: 3),
+              ),
+              child: Center(child: center),
+            ),
           ),
         ],
       ),
-      child: Center(child: center),
     );
 
     return GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
       onTap: widget.onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ScaleTransition(scale: _pulse, child: node),
-          const SizedBox(height: 4),
+          const SizedBox(height: 5),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.9),
+              color: Colors.white.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(12),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 4,
+                  offset: Offset(0, 2),
+                ),
+              ],
             ),
             child: Text(
               widget.title,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-              ),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
           if (widget.status == LevelNodeStatus.completed) ...[

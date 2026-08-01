@@ -155,7 +155,28 @@ class _MapStack extends StatelessWidget {
     return Positioned(
       left: anchor.dx + dx,
       top: anchor.dy - 40,
-      child: Image.asset('assets/mascot/yachi.png', width: 64, height: 64),
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          // Sombra de contacto: ancla a Yachi al suelo.
+          Container(
+            width: 46,
+            height: 11,
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.18),
+              borderRadius: const BorderRadius.all(Radius.elliptical(23, 6)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Image.asset(
+              'assets/mascot/yachi.png',
+              width: 64,
+              height: 64,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

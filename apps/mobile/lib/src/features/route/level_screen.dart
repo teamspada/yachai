@@ -10,11 +10,7 @@ import 'route_models.dart';
 
 /// Detalle de un nivel: banner, descripción, lista de fases y botón de inicio.
 class LevelScreen extends StatelessWidget {
-  const LevelScreen({
-    super.key,
-    required this.worldId,
-    required this.levelId,
-  });
+  const LevelScreen({super.key, required this.worldId, required this.levelId});
 
   final String worldId;
   final String levelId;
@@ -34,8 +30,9 @@ class LevelScreen extends StatelessWidget {
           final progress = ProgressController.instance;
           final completed = progress.isLevelCompleted(level.id);
           final pendingPhase = progress.firstPendingPhase(level);
-          final anyPhaseDone =
-              level.phases.any((p) => progress.isPhaseCompleted(p.id));
+          final anyPhaseDone = level.phases.any(
+            (p) => progress.isPhaseCompleted(p.id),
+          );
 
           return Scaffold(
             appBar: AppBar(title: Text('Nivel ${level.order}')),
@@ -93,11 +90,13 @@ class LevelScreen extends StatelessWidget {
                               leading: CircleAvatar(
                                 backgroundColor:
                                     progress.isPhaseCompleted(phase.id)
-                                        ? theme.colorScheme.primary
-                                        : Colors.black12,
+                                    ? theme.colorScheme.primary
+                                    : Colors.black12,
                                 child: progress.isPhaseCompleted(phase.id)
-                                    ? const Icon(Icons.check_rounded,
-                                        color: Colors.white)
+                                    ? const Icon(
+                                        Icons.check_rounded,
+                                        color: Colors.white,
+                                      )
                                     : Text(
                                         '${phase.order}',
                                         style: const TextStyle(
@@ -130,20 +129,20 @@ class LevelScreen extends StatelessWidget {
                         onPressed: pendingPhase == null
                             ? null
                             : () => Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.phase,
-                                  arguments: PhaseArgs(
-                                    worldId: worldId,
-                                    levelId: levelId,
-                                    phaseId: pendingPhase.id,
-                                  ),
+                                context,
+                                AppRoutes.phase,
+                                arguments: PhaseArgs(
+                                  worldId: worldId,
+                                  levelId: levelId,
+                                  phaseId: pendingPhase.id,
                                 ),
+                              ),
                         child: Text(
                           completed
                               ? '¡Nivel completado!'
                               : anyPhaseDone
-                                  ? 'Continuar'
-                                  : '¡Empezar!',
+                              ? 'Continuar'
+                              : '¡Empezar!',
                         ),
                       ),
                     ),
