@@ -1,0 +1,124 @@
+# Dependencias de JavaScript/TypeScript
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.yarn/cache/
+.yarn/install-state.gz
+.yarn/unplugged/
+
+# Builds, bundles y cobertura
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+.turbo/
+coverage/
+.nyc_output/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+**/android/.gradle/
+**/android/local.properties
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/DerivedData/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Llaves y certificados
+*.jks
+*.keystore
+*.p12
+
+# Logs y archivos temporales de desarrollo
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.old
+~$*
+scratch/
+private/
+notes/
+*.local.md
+*.private.md
+*.draft.md
+*.notes.md
+*.local.json
+
+# Modelos, datos y artefactos locales grandes
+/.local/
+local-models/
+local-assets/
+models/
+**/models/
+*.gguf
+*.safetensors
+*.litertlm
+
+# Docker y herramientas locales
+.docker/
+
+# IDEs y editores
+.idea/
+*.iml
+.fleet/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+*.lnk
+*.stackdump
+[Tt]emp/
+[Tt]emporary Items/
+
+# Linux
+*~
+.directory
+.Trash-*
