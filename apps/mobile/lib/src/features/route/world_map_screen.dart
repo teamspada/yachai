@@ -5,6 +5,7 @@ import '../../app/theme.dart';
 import '../../shared/content_repository.dart';
 import '../../shared/models/content_models.dart';
 import '../../shared/progress_controller.dart';
+import '../../shared/yachi/yachi_poses.dart';
 import 'route_models.dart';
 import 'widgets/level_node.dart';
 import 'widgets/map_background.dart';
@@ -155,7 +156,7 @@ class _MapStack extends StatelessWidget {
     return Positioned(
       left: anchor.dx + dx,
       top: anchor.dy - 40,
-      child: Image.asset('assets/mascot/yachi.png', width: 64, height: 64),
+      child: const YachiImage(pose: YachiPose.reading, height: 72),
     );
   }
 }

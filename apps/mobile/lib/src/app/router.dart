@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../features/onboarding/profile_setup_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
+import '../features/profile/profile_screen.dart';
 import '../features/route/level_screen.dart';
 import '../features/route/phase_mock_screen.dart';
 import '../features/route/route_models.dart';
@@ -13,6 +14,7 @@ abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const profileSetup = '/onboarding/profile';
   static const shell = '/shell';
+  static const profile = '/profile';
   static const route = '/route';
   static const world = '/route/world';
   static const level = '/route/level';
@@ -23,6 +25,7 @@ Map<String, WidgetBuilder> buildAppRoutes() => {
       AppRoutes.welcome: (_) => const WelcomeScreen(),
       AppRoutes.profileSetup: (_) => const ProfileSetupScreen(),
       AppRoutes.shell: (_) => const AppShell(),
+      AppRoutes.profile: (_) => const ProfileScreen(),
     };
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {

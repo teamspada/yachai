@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/src/app/app.dart';
 import 'package:mobile/src/core/widgets/profile_avatar.dart';
+import 'package:mobile/src/core/widgets/yachai_logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -13,7 +14,9 @@ void main() {
     await tester.pumpWidget(const YachAiApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('YachAI'), findsOneWidget);
+    // El logo ya trae el nombre "YachAI", así que la bienvenida no lo repite
+    // como texto.
+    expect(find.byType(YachaiLogo), findsOneWidget);
     expect(find.text('Comenzar'), findsOneWidget);
 
     await tester.tap(find.text('Comenzar'));

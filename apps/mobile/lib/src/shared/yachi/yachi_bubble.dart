@@ -1,26 +1,30 @@
 import 'package:flutter/material.dart';
 
+import 'yachi_poses.dart';
+
 /// Yachi (la mascota cuy) junto a una burbuja de diálogo con colita.
 class YachiBubble extends StatelessWidget {
   const YachiBubble({
     super.key,
     required this.message,
     this.yachiSize = 72,
+    this.pose = YachiPose.explaining,
   });
 
   final String message;
+
+  /// Alto de la ilustración. Las poses son apaisadas, así que el ancho
+  /// resultante es mayor que este valor.
   final double yachiSize;
+
+  final YachiPose pose;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Image.asset(
-          'assets/mascot/yachi.png',
-          width: yachiSize,
-          height: yachiSize,
-        ),
+        YachiImage(pose: pose, height: yachiSize),
         const SizedBox(width: 4),
         Expanded(
           child: CustomPaint(
