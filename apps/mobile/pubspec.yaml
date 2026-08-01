@@ -17,3 +17,21 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Las carpetas de assets no son recursivas: listar cada subcarpeta.
+  assets:
+    - assets/content/
+    - assets/images/worlds/bosque_magico/
+    - assets/images/worlds/isla_de_las_nubes/
+    - assets/images/worlds/valle_de_los_colibries/
+    - assets/mascot/
+
+  fonts:
+    - family: Quicksand
+      fonts:
+        - asset: assets/fonts/Quicksand-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Quicksand-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Quicksand-Bold.ttf
+          weight: 700
