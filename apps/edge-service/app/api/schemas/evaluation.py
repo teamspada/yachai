@@ -68,4 +68,3 @@ class EvaluationResponse(StrictModel):
     progression: Progression
     reward: Reward
     model: NonEmptyText
-

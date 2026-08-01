@@ -1,6 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/src/app/app.dart';
+import 'package:mobile/src/app/router.dart';
+import 'package:mobile/src/app/theme.dart';
 import 'package:mobile/src/features/route/phase_mock_screen.dart';
+import 'package:mobile/src/features/route/world_selector_screen.dart';
 import 'package:mobile/src/shared/content_repository.dart';
 import 'package:mobile/src/shared/progress_controller.dart';
 
@@ -11,7 +14,13 @@ void main() {
     await ContentRepository.instance.load();
     await ProgressController.instance.load();
 
-    await tester.pumpWidget(const YachaiApp());
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildYachaiTheme(),
+        home: const WorldSelectorScreen(),
+        onGenerateRoute: onGenerateRoute,
+      ),
+    );
     await tester.pumpAndSettle();
 
     // Selector: mundo disponible y previews bloqueadas.

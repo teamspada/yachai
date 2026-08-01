@@ -83,4 +83,3 @@ class TranscriptionService:
             model=result.model,
             duration_ms=result.duration_ms,
         )
-

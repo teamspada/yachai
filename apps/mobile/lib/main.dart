@@ -8,5 +8,5 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ContentRepository.instance.load();
   await ProgressController.instance.load();
-  runApp(const YachaiApp());
+  runApp(const YachAiApp());
 }

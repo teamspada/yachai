@@ -17,4 +17,3 @@ async def transcribe(
         language=language,
         phase_id=phase_id,
     )
-

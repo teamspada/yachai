@@ -12,4 +12,3 @@ class EdgeError(Exception):
 
     def __str__(self) -> str:
         return self.message
-

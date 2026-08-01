@@ -115,4 +115,3 @@ class FakeSttClient:
     async def transcribe(self, audio_path: Path, language: str) -> TranscriptionResult:
         self.calls.append((audio_path, language))
         return self.result
-

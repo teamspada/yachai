@@ -79,4 +79,3 @@ def evaluation_output_schema() -> dict:
             "show_answer": {"type": "boolean", "const": False},
         },
     }
-

@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
 
+import '../features/onboarding/profile_setup_screen.dart';
+import '../features/onboarding/welcome_screen.dart';
 import '../features/route/level_screen.dart';
 import '../features/route/phase_mock_screen.dart';
 import '../features/route/route_models.dart';
 import '../features/route/world_map_screen.dart';
 import '../features/route/world_selector_screen.dart';
+import 'app_shell.dart';
 
-/// Nombres de ruta centralizados. El shell con BottomNavBar (Anjali) monta
-/// [route] como la tab "Ruta"; el resto cuelga de ahí.
 abstract final class AppRoutes {
+  static const welcome = '/welcome';
+  static const profileSetup = '/onboarding/profile';
+  static const shell = '/shell';
   static const route = '/route';
   static const world = '/route/world';
   static const level = '/route/level';
   static const phase = '/route/phase';
 }
+
+Map<String, WidgetBuilder> buildAppRoutes() => {
+      AppRoutes.welcome: (_) => const WelcomeScreen(),
+      AppRoutes.profileSetup: (_) => const ProfileSetupScreen(),
+      AppRoutes.shell: (_) => const AppShell(),
+    };
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
   switch (settings.name) {
@@ -38,8 +48,6 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
         ),
       );
     case AppRoutes.phase:
-      // Swap futuro: cambiar PhaseMockScreen por la pantalla real de
-      // learning_session sin tocar nada más (los args son solo IDs).
       final args = settings.arguments as PhaseArgs;
       return MaterialPageRoute(
         settings: settings,

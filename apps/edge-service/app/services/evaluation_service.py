@@ -93,4 +93,3 @@ class EvaluationService:
             content = re.sub(r"^```(?:json)?\s*", "", content)
             content = re.sub(r"\s*```$", "", content)
         return content.strip()
-

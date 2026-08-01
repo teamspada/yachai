@@ -117,4 +117,3 @@ def _error_response(
 
 
 app = create_app()
-

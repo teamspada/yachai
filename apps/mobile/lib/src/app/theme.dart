@@ -4,11 +4,15 @@ import '../shared/models/content_models.dart';
 
 /// Design system "Andean Explorer": colores cálidos, formas pill y Quicksand.
 abstract final class YachaiColors {
-  static const primary = Color(0xFF00B4D8); // celeste cielo andino
-  static const secondary = Color(0xFFFF7F50); // coral
-  static const tertiary = Color(0xFFFFC300); // ámbar / sol
-  static const background = Color(0xFFFEF9F3); // crema
+  static const primary = Color(0xFF00B4D8);
+  static const secondary = Color(0xFFFF7F50);
+  static const tertiary = Color(0xFFFFC300);
+  static const background = Color(0xFFFEF9F3);
+  static const surface = Color(0xFFFFFFFF);
   static const textDark = Color(0xFF3E4A3D);
+  static const onPrimary = Color(0xFFFFFFFF);
+  static const success = Color(0xFF4CAF50);
+  static const accent = Color(0xFF9B5DE5);
 }
 
 ThemeData buildYachaiTheme() {
@@ -74,11 +78,16 @@ ThemeData buildYachaiTheme() {
         ),
       ),
     ),
+    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      backgroundColor: YachaiColors.surface,
+      selectedItemColor: YachaiColors.primary,
+      unselectedItemColor: Colors.grey,
+      type: BottomNavigationBarType.fixed,
+    ),
   );
 }
 
-/// Deriva un tema por-mundo a partir del tema base y el [WorldTheme] del JSON
-/// (p. ej. el verde bosque de "El bosque mágico").
+/// Deriva un tema por-mundo a partir del tema base y el [WorldTheme] del JSON.
 ThemeData themeForWorld(ThemeData base, WorldTheme worldTheme) {
   return base.copyWith(
     colorScheme: base.colorScheme.copyWith(

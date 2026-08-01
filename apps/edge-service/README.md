@@ -181,4 +181,3 @@ Para ejecutar el smoke test opcional contra un Ollama real:
 ```bash
 RUN_LIVE_TESTS=1 pytest -q tests/test_live_ollama.py
 ```
-

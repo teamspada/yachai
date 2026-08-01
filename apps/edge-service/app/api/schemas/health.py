@@ -31,4 +31,3 @@ class HealthResponse(StrictModel):
     service: str
     api_version: str
     capabilities: HealthCapabilities
-

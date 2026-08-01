@@ -38,4 +38,3 @@ async def health(request: Request) -> HealthResponse:
             ),
         ),
     )
-
