@@ -6,14 +6,16 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.routes import evaluation, health, transcription
+from app.api.routes import evaluation, health, speech, transcription
 from app.api.schemas.common import ErrorBody, ErrorResponse
 from app.clients.ollama_client import OllamaClient
+from app.clients.piper_client import PiperClient
 from app.clients.stt_client import FasterWhisperClient
 from app.config import Settings, get_settings
 from app.errors import EdgeError
 from app.services.evaluation_service import EvaluationService
 from app.services.transcription_service import TranscriptionService
+from app.services.tts_service import TtsService
 
 logger = logging.getLogger(__name__)
 
@@ -22,26 +24,31 @@ def create_app(
     settings: Settings | None = None,
     ollama_client=None,
     stt_client=None,
+    tts_client=None,
 ) -> FastAPI:
     runtime_settings = settings or get_settings()
     runtime_ollama = ollama_client or OllamaClient(runtime_settings)
     runtime_stt = stt_client or FasterWhisperClient(runtime_settings)
+    runtime_tts = tts_client or PiperClient(runtime_settings)
 
     app = FastAPI(
         title="YachAI Edge API",
-        description="API local para evaluación de comprensión y transcripción.",
+        description="API local para evaluación, transcripción y síntesis de voz.",
         version=runtime_settings.api_version,
         responses={400: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
     )
     app.state.settings = runtime_settings
     app.state.ollama_client = runtime_ollama
     app.state.stt_client = runtime_stt
+    app.state.tts_client = runtime_tts
     app.state.evaluation_service = EvaluationService(runtime_ollama, runtime_settings)
     app.state.transcription_service = TranscriptionService(runtime_stt, runtime_settings)
+    app.state.tts_service = TtsService(runtime_tts, runtime_settings)
 
     app.include_router(health.router)
     app.include_router(evaluation.router)
     app.include_router(transcription.router)
+    app.include_router(speech.router)
 
     @app.exception_handler(EdgeError)
     async def edge_error_handler(request: Request, exc: EdgeError) -> JSONResponse:
