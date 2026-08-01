@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:http/http.dart' as http;
 
+import 'native_tts_engine.dart';
+
 abstract interface class FeedbackSpeaker {
   Future<void> speak(String text);
 
@@ -28,6 +30,47 @@ class FeedbackSpeakerException implements Exception {
 
   @override
   String toString() => message;
+}
+
+class NativeFeedbackSpeaker implements FeedbackSpeaker {
+  NativeFeedbackSpeaker({NativeTtsEngine? engine})
+    : _engine = engine ?? FlutterNativeTtsEngine();
+
+  final NativeTtsEngine _engine;
+
+  @override
+  Future<void> speak(String text) => _engine.speak(text);
+
+  @override
+  Future<void> dispose() => _engine.dispose();
+}
+
+class FallbackFeedbackSpeaker implements FeedbackSpeaker {
+  FallbackFeedbackSpeaker({required this.primary, required this.fallback});
+
+  final FeedbackSpeaker primary;
+  final FeedbackSpeaker fallback;
+
+  @override
+  Future<void> speak(String text) async {
+    try {
+      await primary.speak(text);
+    } catch (_) {
+      await fallback.speak(text);
+    }
+  }
+
+  @override
+  Future<void> dispose() async {
+    Object? primaryError;
+    try {
+      await primary.dispose();
+    } catch (error) {
+      primaryError = error;
+    }
+    await fallback.dispose();
+    if (primaryError != null) throw primaryError;
+  }
 }
 
 abstract interface class AudioOutput {
