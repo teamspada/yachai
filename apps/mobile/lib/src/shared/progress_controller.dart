@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../core/storage/progress_local_storage.dart';
 import 'content_repository.dart';
 import 'models/content_models.dart';
 import 'models/progress_state.dart';
@@ -14,13 +15,36 @@ abstract class ProgressRepository {
 
 /// Implementación volátil: el progreso vive solo mientras corre la app.
 class InMemoryProgressRepository implements ProgressRepository {
-  ProgressState _state = ProgressState(profileId: 'profile_demo_01');
+  InMemoryProgressRepository({ProgressState? initialState})
+    : _state = initialState ?? ProgressState(profileId: 'profile_demo_01');
+
+  ProgressState _state;
 
   @override
   Future<ProgressState> load() async => _state;
 
   @override
   Future<void> save(ProgressState state) async => _state = state;
+}
+
+/// Persists progress on the device so rewards survive application restarts.
+class LocalProgressRepository implements ProgressRepository {
+  LocalProgressRepository({ProgressLocalStorage? storage})
+    : _storage = storage ?? ProgressLocalStorage();
+
+  final ProgressLocalStorage _storage;
+
+  @override
+  Future<ProgressState> load() async {
+    final json = await _storage.readProgress();
+    return json == null
+        ? ProgressState(profileId: 'profile_demo_01')
+        : ProgressState.fromJson(json);
+  }
+
+  @override
+  Future<void> save(ProgressState state) =>
+      _storage.writeProgress(state.toJson());
 }
 
 /// Resultado de completar una fase, para que la UI sepa qué celebrar.
@@ -45,11 +69,12 @@ class PhaseCompletionResult {
 /// [completePhase] cascadea: fase → nivel (otorga estrellas y puntos) →
 /// mundo (otorga medalla).
 class ProgressController extends ChangeNotifier {
-  ProgressController._();
+  ProgressController({ProgressRepository? repository})
+    : _repository = repository ?? InMemoryProgressRepository();
 
-  static final ProgressController instance = ProgressController._();
+  static final ProgressController instance = ProgressController();
 
-  ProgressRepository _repository = InMemoryProgressRepository();
+  ProgressRepository _repository;
   ProgressState _state = ProgressState(profileId: 'profile_demo_01');
 
   ProgressState get state => _state;
@@ -107,7 +132,9 @@ class ProgressController extends ChangeNotifier {
     final world = content.worldById(worldId);
     final level = content.levelById(worldId, levelId);
 
-    _state.completedPhases.add(phaseId);
+    if (!_state.completedPhases.contains(phaseId)) {
+      _state.completedPhases.add(phaseId);
+    }
     _state.activeWorldId = worldId;
     _state.lastLevelId = levelId;
     _state.lastPhaseId = phaseId;
@@ -118,8 +145,9 @@ class ProgressController extends ChangeNotifier {
     var worldCompleted = false;
     CompletionReward? medal;
 
-    final levelDone =
-        level.phases.every((p) => _state.completedPhases.contains(p.id));
+    final levelDone = level.phases.every(
+      (p) => _state.completedPhases.contains(p.id),
+    );
     if (levelDone && !_state.completedLevels.contains(levelId)) {
       levelCompleted = true;
       _state.completedLevels.add(levelId);
@@ -129,8 +157,9 @@ class ProgressController extends ChangeNotifier {
       _state.totalPoints += pointsEarned;
     }
 
-    final worldDone =
-        world.levels.every((l) => _state.completedLevels.contains(l.id));
+    final worldDone = world.levels.every(
+      (l) => _state.completedLevels.contains(l.id),
+    );
     if (worldDone && !_state.completedWorlds.contains(worldId)) {
       worldCompleted = true;
       _state.completedWorlds.add(worldId);

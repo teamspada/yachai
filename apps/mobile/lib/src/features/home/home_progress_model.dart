@@ -1,7 +1,7 @@
-/// Home-screen view of the child's progress. Trimmed down from the full
-/// local progress shape in `.local/contracts.md` (§8 Progreso local) to just
-/// what Inicio needs to show. Mocked for now — Paul's real progress storage
-/// can populate the same fields later without changing this screen.
+import '../../shared/models/content_models.dart';
+import '../../shared/models/progress_state.dart';
+
+/// Home-screen projection of the locally persisted progress.
 class HomeProgress {
   const HomeProgress({
     required this.worldTitle,
@@ -18,4 +18,42 @@ class HomeProgress {
   final int totalStars;
   final int totalPoints;
   final int streakDays;
+
+  factory HomeProgress.fromState({
+    required ProgressState state,
+    required List<World> worlds,
+  }) {
+    if (worlds.isEmpty) {
+      return HomeProgress(
+        worldTitle: 'Tu primera aventura',
+        levelTitle: 'Elige un mundo en la Ruta',
+        phaseProgressLabel: 'Aún no hay fases disponibles',
+        totalStars: state.totalStars,
+        totalPoints: state.totalPoints,
+        streakDays: state.streakDays,
+      );
+    }
+
+    final world = worlds.firstWhere(
+      (candidate) => candidate.id == state.activeWorldId,
+      orElse: () => worlds.first,
+    );
+    final level = world.levels.firstWhere(
+      (candidate) => candidate.id == state.lastLevelId,
+      orElse: () => world.levels.first,
+    );
+    final completedPhases = level.phases
+        .where((phase) => state.completedPhases.contains(phase.id))
+        .length;
+
+    return HomeProgress(
+      worldTitle: world.title,
+      levelTitle: 'Nivel ${level.order} · ${level.title}',
+      phaseProgressLabel:
+          '$completedPhases de ${level.phases.length} fases completadas',
+      totalStars: state.totalStars,
+      totalPoints: state.totalPoints,
+      streakDays: state.streakDays,
+    );
+  }
 }
