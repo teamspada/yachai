@@ -6,6 +6,7 @@ import '../../shared/yachi/yachi_bubble.dart';
 import '../../shared/yachi/yachi_poses.dart';
 import '../onboarding/avatar_catalog.dart';
 import '../onboarding/profile_scope.dart';
+import '../settings/edge_server_settings_screen.dart';
 
 /// Pantalla independiente del perfil: muestra avatar y nombre, permite
 /// editarlos y explica qué se guarda y dónde.
@@ -48,10 +49,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _save() async {
     if (!_draftIsValid || _saving) return;
     setState(() => _saving = true);
-    await ProfileScope.of(context).updateProfile(
-      name: _nameController.text,
-      avatarId: _draftAvatarId,
-    );
+    await ProfileScope.of(
+      context,
+    ).updateProfile(name: _nameController.text, avatarId: _draftAvatarId);
     if (!mounted) return;
     setState(() {
       _saving = false;
@@ -78,7 +78,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     _EditCard(
                       nameController: _nameController,
                       selectedAvatarId: _draftAvatarId,
-                      onAvatarSelected: (id) => setState(() => _draftAvatarId = id),
+                      onAvatarSelected: (id) =>
+                          setState(() => _draftAvatarId = id),
                       onNameChanged: () => setState(() {}),
                       onCancel: _cancelEditing,
                       onSave: _draftIsValid && !_saving ? _save : null,
@@ -93,7 +94,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 20),
                   YachiBubble(
                     pose: YachiPose.reading,
-                    message: '¡Me alegra leer contigo, ${profile.name}! '
+                    message:
+                        '¡Me alegra leer contigo, ${profile.name}! '
                         'Cuando quieras puedes cambiar tu nombre o tu avatar.',
                   ),
                   const SizedBox(height: 20),
@@ -103,6 +105,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const SizedBox(height: 16),
                   const _PrivacyCard(),
+                  const SizedBox(height: 16),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.lan_rounded),
+                      title: const Text('Configurar servidor local'),
+                      subtitle: const Text(
+                        'Opcional: cambiar la conexión del edge para la demo',
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const EdgeServerSettingsScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -131,7 +149,11 @@ class _HeaderCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
         child: Column(
           children: [
-            ProfileAvatar(color: avatar.color, imageAsset: avatar.imageAsset, size: 104),
+            ProfileAvatar(
+              color: avatar.color,
+              imageAsset: avatar.imageAsset,
+              size: 104,
+            ),
             const SizedBox(height: 16),
             Text(
               name,
@@ -145,7 +167,10 @@ class _HeaderCard extends StatelessWidget {
               label: const Text('Editar perfil'),
               style: OutlinedButton.styleFrom(
                 shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 14,
+                ),
               ),
             ),
           ],
@@ -295,7 +320,9 @@ class _DetailTile extends StatelessWidget {
       title: Text(label, style: theme.textTheme.bodyMedium),
       trailing: Text(
         value,
-        style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -319,7 +346,10 @@ class _PrivacyCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tu perfil es privado', style: theme.textTheme.titleLarge),
+                  Text(
+                    'Tu perfil es privado',
+                    style: theme.textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 6),
                   Text(
                     'Todo se guarda solo en este dispositivo. YachAI no pide '
@@ -337,8 +367,18 @@ class _PrivacyCard extends StatelessWidget {
 }
 
 const _months = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'setiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
 ];
 
 /// Formatea una fecha como "1 de agosto de 2026".

@@ -292,8 +292,9 @@ def test_ollama_health_reports_missing_model() -> None:
 
 
 def test_health_reports_capabilities_without_failing_globally() -> None:
+    settings = Settings(ollama_model="gemma4:e2b")
     app = create_app(
-        Settings(),
+        settings,
         ollama_client=FakeOllamaClient("{}", available=False),
         stt_client=FakeSttClient(available=False),
         tts_client=FakePiperClient(available=False),

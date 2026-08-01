@@ -6,7 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.routes import evaluation, health, speech, transcription
+from app.api.routes import evaluation, health, setup, speech, transcription
 from app.api.schemas.common import ErrorBody, ErrorResponse
 from app.clients.ollama_client import OllamaClient
 from app.clients.piper_client import PiperClient
@@ -46,6 +46,7 @@ def create_app(
     app.state.tts_service = TtsService(runtime_tts, runtime_settings)
 
     app.include_router(health.router)
+    app.include_router(setup.router)
     app.include_router(evaluation.router)
     app.include_router(transcription.router)
     app.include_router(speech.router)
