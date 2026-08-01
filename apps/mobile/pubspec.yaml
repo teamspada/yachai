@@ -34,6 +34,7 @@ flutter:
 
   # Las carpetas de assets no son recursivas: listar cada subcarpeta.
   assets:
+    - assets/avatares/
     - assets/brand/
     - assets/content/
     - assets/images/worlds/bosque_magico/

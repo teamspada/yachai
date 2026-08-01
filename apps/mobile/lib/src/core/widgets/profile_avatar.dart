@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 ///
 /// [color] es el color de fondo de la ilustración (para que no haya
 /// parpadeo mientras carga); [imageAsset] es la ilustración en sí.
+///
+/// El anillo de selección vive en un contenedor exterior aparte, con el
+/// mismo grosor esté o no seleccionado (solo cambia de color a transparente).
+/// Así el círculo de la imagen nunca se encoge ni cambia de tamaño al
+/// seleccionar/deseleccionar.
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
     super.key,
@@ -18,23 +23,33 @@ class ProfileAvatar extends StatelessWidget {
   final double size;
   final bool selected;
 
+  static const _ringWidth = 3.0;
+  static const _ringGap = 3.0;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: size,
-      height: size,
-      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(_ringGap),
       decoration: BoxDecoration(
-        color: color,
         shape: BoxShape.circle,
-        border: selected
-            ? Border.all(color: Theme.of(context).colorScheme.primary, width: 3)
-            : null,
-        boxShadow: const [
-          BoxShadow(color: Color(0x0D000000), blurRadius: 12, offset: Offset(0, 4)),
-        ],
+        border: Border.all(
+          color: selected ? Theme.of(context).colorScheme.primary : Colors.transparent,
+          width: _ringWidth,
+        ),
       ),
-      child: Image.asset(imageAsset, fit: BoxFit.cover),
+      child: Container(
+        width: size,
+        height: size,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          boxShadow: const [
+            BoxShadow(color: Color(0x0D000000), blurRadius: 12, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Image.asset(imageAsset, fit: BoxFit.cover),
+      ),
     );
   }
 }
