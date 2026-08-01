@@ -16,6 +16,7 @@ async def health(request: Request) -> HealthResponse:
     settings = request.app.state.settings
     ollama_client = request.app.state.ollama_client
     stt_client = request.app.state.stt_client
+    tts_client = request.app.state.tts_client
     return HealthResponse(
         status="ok",
         service=settings.app_name,
@@ -31,9 +32,9 @@ async def health(request: Request) -> HealthResponse:
                 language=settings.stt_language,
             ),
             tts=TtsCapability(
-                available=False,
-                backend="not_configured",
-                voice="es",
+                available=tts_client.check_available(),
+                backend=settings.tts_backend,
+                voice=settings.tts_voice,
             ),
         ),
     )
