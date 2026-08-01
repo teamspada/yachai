@@ -1,0 +1,349 @@
+{
+  "worlds": [
+    {
+      "id": "bosque_magico",
+      "title": "El bosque mágico",
+      "description": "Una aventura para descubrir los secretos del bosque.",
+      "available": true,
+      "target_grade": 4,
+      "cover_image": "images/worlds/bosque_magico/cover.png",
+      "theme": {
+        "primary_color": "#4CAF50",
+        "secondary_color": "#DFF4C8",
+        "background_color": "#EAF7E1",
+        "style": "illustrated_2_5d"
+      },
+      "levels": [
+        {
+          "id": "bosque_magico_nivel_01",
+          "order": 1,
+          "title": "La semilla viajera",
+          "description": "Nina descubre algo especial entre las hojas.",
+          "map_image": "images/worlds/bosque_magico/level_01.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 30
+          },
+          "phases": [
+            {
+              "id": "bosque_magico_nivel_01_fase_01",
+              "order": 1,
+              "paragraph": "Una mañana, Nina encontró una pequeña semilla dorada entre las hojas. La guardó con cuidado en su bolsillo.",
+              "image": "images/worlds/bosque_magico/level_01_phase_01.png",
+              "question": "¿Qué encontró Nina entre las hojas?",
+              "question_type": "literal",
+              "expected_answer": "Encontró una pequeña semilla dorada.",
+              "evaluation_criteria": [
+                "Menciona que Nina encontró una semilla.",
+                "La respuesta está respaldada por el párrafo."
+              ],
+              "hint": "Piensa en el objeto pequeño que Nina guardó.",
+              "tts_text": "Una mañana, Nina encontró una pequeña semilla dorada entre las hojas."
+            },
+            {
+              "id": "bosque_magico_nivel_01_fase_02",
+              "order": 2,
+              "paragraph": "Nina plantó la semilla junto a su casa y la regó todos los días. Después de una semana, apareció un pequeño brote verde.",
+              "image": "images/worlds/bosque_magico/level_01_phase_02.png",
+              "question": "¿Qué hizo Nina para ayudar a crecer la semilla?",
+              "question_type": "causal",
+              "expected_answer": "La plantó y la regó todos los días.",
+              "evaluation_criteria": [
+                "Menciona que Nina plantó la semilla.",
+                "Menciona que la regó o cuidó con frecuencia."
+              ],
+              "hint": "¿Qué hizo Nina junto a su casa y qué hizo cada día?",
+              "tts_text": "Nina plantó la semilla junto a su casa y la regó todos los días."
+            }
+          ]
+        },
+        {
+          "id": "bosque_magico_nivel_02",
+          "order": 2,
+          "title": "El árbol de las luces",
+          "description": "El brote de Nina guarda un secreto luminoso.",
+          "map_image": "images/worlds/bosque_magico/level_02.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 30
+          },
+          "phases": [
+            {
+              "id": "bosque_magico_nivel_02_fase_01",
+              "order": 1,
+              "paragraph": "Con el paso de los meses, el brote se convirtió en un árbol pequeño. Una noche, sus ramas comenzaron a brillar como si tuvieran pequeñas estrellas.",
+              "image": "images/worlds/bosque_magico/level_02_phase_01.png",
+              "question": "¿Cuándo comenzaron a brillar las ramas del árbol?",
+              "question_type": "literal",
+              "expected_answer": "Comenzaron a brillar una noche.",
+              "evaluation_criteria": [
+                "Menciona que ocurrió durante la noche.",
+                "No confunde el momento con el día."
+              ],
+              "hint": "Busca el momento del día en que ocurrió.",
+              "tts_text": "Una noche, las ramas comenzaron a brillar como si tuvieran pequeñas estrellas."
+            },
+            {
+              "id": "bosque_magico_nivel_02_fase_02",
+              "order": 2,
+              "paragraph": "Nina llamó a sus amigos para mostrarles el árbol. Todos se sentaron cerca y prometieron cuidar juntos el bosque.",
+              "image": "images/worlds/bosque_magico/level_02_phase_02.png",
+              "question": "¿Qué prometieron hacer Nina y sus amigos?",
+              "question_type": "inference",
+              "expected_answer": "Prometieron cuidar juntos el bosque.",
+              "evaluation_criteria": [
+                "Menciona que cuidarían el bosque.",
+                "Reconoce que sería una tarea compartida."
+              ],
+              "hint": "¿Qué decidieron hacer todos juntos?",
+              "tts_text": "Nina y sus amigos prometieron cuidar juntos el bosque."
+            }
+          ]
+        },
+        {
+          "id": "bosque_magico_nivel_03",
+          "order": 3,
+          "title": "La fiesta de las luciérnagas",
+          "description": "El verano trae visitantes que brillan en la noche.",
+          "map_image": "images/worlds/bosque_magico/level_03.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 30
+          },
+          "phases": [
+            {
+              "id": "bosque_magico_nivel_03_fase_01",
+              "order": 1,
+              "paragraph": "Al llegar el verano, cientos de luciérnagas llegaron al bosque para conocer el árbol de las luces. Nina y sus amigos decoraron el claro con flores para recibirlas.",
+              "image": "images/worlds/bosque_magico/level_03_phase_01.png",
+              "question": "¿Quiénes llegaron al bosque al llegar el verano?",
+              "question_type": "literal",
+              "expected_answer": "Llegaron cientos de luciérnagas.",
+              "evaluation_criteria": [
+                "Menciona que llegaron luciérnagas.",
+                "La respuesta está respaldada por el párrafo."
+              ],
+              "hint": "Piensa en los visitantes que brillan por la noche.",
+              "tts_text": "Al llegar el verano, cientos de luciérnagas llegaron al bosque para conocer el árbol de las luces."
+            },
+            {
+              "id": "bosque_magico_nivel_03_fase_02",
+              "order": 2,
+              "paragraph": "Cuando la fiesta terminó, las luciérnagas se despidieron encendiendo y apagando sus luces tres veces. Nina sonrió: entendió que esa era su manera de dar las gracias.",
+              "image": "images/worlds/bosque_magico/level_03_phase_02.png",
+              "question": "¿Qué querían decir las luciérnagas al encender y apagar sus luces?",
+              "question_type": "inference",
+              "expected_answer": "Era su manera de dar las gracias y despedirse.",
+              "evaluation_criteria": [
+                "Menciona que las luciérnagas daban las gracias o se despedían.",
+                "La respuesta se apoya en lo que entendió Nina."
+              ],
+              "hint": "Fíjate en lo que entendió Nina cuando sonrió.",
+              "tts_text": "Las luciérnagas se despidieron encendiendo y apagando sus luces tres veces."
+            }
+          ]
+        }
+      ],
+      "completion_reward": {
+        "medal_id": "medalla_bosque_magico",
+        "medal_title": "Guardián del bosque",
+        "points": 100
+      }
+    },
+    {
+      "id": "isla_de_las_nubes",
+      "title": "La isla de las nubes",
+      "description": "Un viaje por una isla que flota sobre el cielo.",
+      "available": true,
+      "target_grade": 5,
+      "cover_image": "images/worlds/isla_de_las_nubes/cover.png",
+      "theme": {
+        "primary_color": "#42A5F5",
+        "secondary_color": "#D9EFFF",
+        "background_color": "#EAF6FF",
+        "style": "illustrated_2_5d"
+      },
+      "levels": [
+        {
+          "id": "isla_de_las_nubes_nivel_01",
+          "order": 1,
+          "title": "El puente de nubes",
+          "description": "Un camino blanco aparece sobre el árbol de las luces.",
+          "map_image": "images/worlds/isla_de_las_nubes/level_01.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 40
+          },
+          "phases": [
+            {
+              "id": "isla_de_las_nubes_nivel_01_fase_01",
+              "order": 1,
+              "paragraph": "Durante la primavera, el árbol de las luces creció tanto que su copa tocó el cielo. Una mañana, Nina subió a la rama más alta y descubrió un puente de nubes que flotaba frente a ella.",
+              "image": "images/worlds/isla_de_las_nubes/level_01_phase_01.png",
+              "question": "¿Qué descubrió Nina en la rama más alta del árbol?",
+              "question_type": "literal",
+              "expected_answer": "Descubrió un puente de nubes que flotaba frente a ella.",
+              "evaluation_criteria": [
+                "Menciona el puente de nubes.",
+                "La respuesta está respaldada por el párrafo."
+              ],
+              "hint": "Piensa en el camino blanco que flotaba frente a Nina.",
+              "tts_text": "Una mañana, Nina subió a la rama más alta y descubrió un puente de nubes."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_01_fase_02",
+              "order": 2,
+              "paragraph": "Un cóndor de plumas plateadas se posó a su lado. —Este puente solo aparece para quienes cuidan la tierra —le dijo—. Tu bosque brilla tanto que abrió el camino hacia la isla de las nubes.",
+              "image": "images/worlds/isla_de_las_nubes/level_01_phase_02.png",
+              "question": "¿Por qué apareció el puente de nubes frente a Nina?",
+              "question_type": "causal",
+              "expected_answer": "Porque Nina cuidó el bosque y su brillo abrió el camino.",
+              "evaluation_criteria": [
+                "Relaciona el puente con el cuidado del bosque o de la tierra.",
+                "No atribuye la aparición del puente a la casualidad."
+              ],
+              "hint": "Recuerda lo que dijo el cóndor sobre quienes cuidan la tierra.",
+              "tts_text": "Este puente solo aparece para quienes cuidan la tierra, dijo el cóndor."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_01_fase_03",
+              "order": 3,
+              "paragraph": "Nina miró hacia abajo y sintió un cosquilleo de miedo en la barriga. Respiró hondo, apretó los puños y dio el primer paso sobre las nubes, decidida a conocer la isla.",
+              "image": "images/worlds/isla_de_las_nubes/level_01_phase_03.png",
+              "question": "¿Qué nos muestra Nina al cruzar el puente a pesar de su miedo?",
+              "question_type": "inference",
+              "expected_answer": "Nos muestra que fue valiente y venció su miedo.",
+              "evaluation_criteria": [
+                "Reconoce que Nina sintió miedo.",
+                "Concluye que fue valiente o que decidió avanzar a pesar del miedo."
+              ],
+              "hint": "Nina sintió miedo, pero ¿qué decidió hacer?",
+              "tts_text": "Nina respiró hondo y dio el primer paso sobre las nubes."
+            }
+          ]
+        },
+        {
+          "id": "isla_de_las_nubes_nivel_02",
+          "order": 2,
+          "title": "El jardín donde nace la lluvia",
+          "description": "En el corazón de la isla se esconde un secreto del agua.",
+          "map_image": "images/worlds/isla_de_las_nubes/level_02.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 40
+          },
+          "phases": [
+            {
+              "id": "isla_de_las_nubes_nivel_02_fase_01",
+              "order": 1,
+              "paragraph": "En el centro de la isla, Nina encontró un jardín de flores hechas de vapor. Dentro de cada flor dormía una gota de agua gigante que esperaba su turno para caer como lluvia.",
+              "image": "images/worlds/isla_de_las_nubes/level_02_phase_01.png",
+              "question": "¿Qué guardaba cada flor del jardín en su interior?",
+              "question_type": "literal",
+              "expected_answer": "Guardaba una gota de agua gigante que esperaba caer como lluvia.",
+              "evaluation_criteria": [
+                "Menciona la gota de agua dentro de la flor.",
+                "La respuesta está respaldada por el párrafo."
+              ],
+              "hint": "Mira lo que dormía dentro de cada flor.",
+              "tts_text": "Dentro de cada flor dormía una gota de agua gigante."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_02_fase_02",
+              "order": 2,
+              "paragraph": "El cóndor le mostró que muchas flores estaban cerradas. —El viento de la isla se quedó dormido —explicó—, y sin su soplido las flores no pueden abrirse ni dejar caer la lluvia.",
+              "image": "images/worlds/isla_de_las_nubes/level_02_phase_02.png",
+              "question": "¿Por qué las flores del jardín no podían dejar caer la lluvia?",
+              "question_type": "causal",
+              "expected_answer": "Porque el viento se quedó dormido y sin su soplido las flores no se abren.",
+              "evaluation_criteria": [
+                "Menciona que el viento estaba dormido.",
+                "Relaciona el soplido del viento con la apertura de las flores o la lluvia."
+              ],
+              "hint": "¿Quién debía soplar para que las flores se abrieran?",
+              "tts_text": "El viento de la isla se quedó dormido y las flores no pueden abrirse."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_02_fase_03",
+              "order": 3,
+              "paragraph": "Desde el borde de la isla, Nina observó su bosque allá abajo: los ríos estaban delgados y las hojas se veían pálidas. Entonces comprendió que la lluvia de ese jardín era la misma que regaba su hogar.",
+              "image": "images/worlds/isla_de_las_nubes/level_02_phase_03.png",
+              "question": "¿Qué relación descubrió Nina entre el jardín y su bosque?",
+              "question_type": "inference",
+              "expected_answer": "Descubrió que la lluvia del jardín es la que riega su bosque, y sin ella el bosque se seca.",
+              "evaluation_criteria": [
+                "Conecta la lluvia del jardín con el agua que llega al bosque.",
+                "Explica la consecuencia para el bosque con sus propias palabras."
+              ],
+              "hint": "¿De dónde venía el agua que regaba el bosque de Nina?",
+              "tts_text": "Nina comprendió que la lluvia del jardín regaba su hogar."
+            }
+          ]
+        },
+        {
+          "id": "isla_de_las_nubes_nivel_03",
+          "order": 3,
+          "title": "El despertar del viento",
+          "description": "Nina debe ayudar a la isla a recuperar su soplido.",
+          "map_image": "images/worlds/isla_de_las_nubes/level_03.png",
+          "reward": {
+            "max_stars": 3,
+            "points": 40
+          },
+          "phases": [
+            {
+              "id": "isla_de_las_nubes_nivel_03_fase_01",
+              "order": 1,
+              "paragraph": "Los pequeños habitantes de la isla, hechos de niebla, guiaron a Nina hasta una cueva escondida entre nubes grises. Allí dormía el viento desde la última gran tormenta, roncando suavemente.",
+              "image": "images/worlds/isla_de_las_nubes/level_03_phase_01.png",
+              "question": "¿Dónde dormía el viento de la isla?",
+              "question_type": "literal",
+              "expected_answer": "Dormía en una cueva escondida entre nubes grises.",
+              "evaluation_criteria": [
+                "Menciona la cueva entre las nubes grises.",
+                "La respuesta está respaldada por el párrafo."
+              ],
+              "hint": "Busca el lugar al que guiaron a Nina los habitantes de niebla.",
+              "tts_text": "En una cueva escondida entre nubes grises dormía el viento."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_03_fase_02",
+              "order": 2,
+              "paragraph": "Nina recordó que a su hermano pequeño no lo despertaban los gritos, sino una canción suave. Invitó a todos a cantar con voz tranquila, y poco a poco el viento despertó y comenzó a soplar.",
+              "image": "images/worlds/isla_de_las_nubes/level_03_phase_02.png",
+              "question": "¿Cómo lograron Nina y sus amigos despertar al viento?",
+              "question_type": "causal",
+              "expected_answer": "Lo despertaron cantando juntos una canción suave.",
+              "evaluation_criteria": [
+                "Menciona la canción o el canto con voz tranquila.",
+                "No dice que lo despertaron con gritos."
+              ],
+              "hint": "Recuerda cómo despertaba Nina a su hermano pequeño.",
+              "tts_text": "Cantaron con voz tranquila y el viento despertó y comenzó a soplar."
+            },
+            {
+              "id": "isla_de_las_nubes_nivel_03_fase_03",
+              "order": 3,
+              "paragraph": "El soplido del viento abrió todas las flores del jardín y la lluvia cayó, fresca, sobre el bosque de Nina. Antes de volver a casa, Nina entendió algo importante: el cielo y la tierra se cuidan el uno al otro.",
+              "image": "images/worlds/isla_de_las_nubes/level_03_phase_03.png",
+              "question": "¿Qué comprendió Nina al final de su viaje por la isla?",
+              "question_type": "inference",
+              "expected_answer": "Comprendió que el cielo y la tierra se cuidan el uno al otro.",
+              "evaluation_criteria": [
+                "Expresa que el cielo y la tierra se ayudan o se cuidan mutuamente.",
+                "Va más allá de repetir un detalle literal del párrafo."
+              ],
+              "hint": "Piensa en lo que hizo la lluvia del cielo por el bosque.",
+              "tts_text": "Nina entendió que el cielo y la tierra se cuidan el uno al otro."
+            }
+          ]
+        }
+      ],
+      "completion_reward": {
+        "medal_id": "medalla_isla_de_las_nubes",
+        "medal_title": "Guardián del cielo",
+        "points": 150
+      }
+    }
+  ]
+}
