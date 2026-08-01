@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.api.schemas.evaluation import EvaluationRequest
 from app.clients.ollama_client import FakeOllamaClient, OllamaClient
+from app.clients.piper_client import FakePiperClient
 from app.clients.stt_client import FakeSttClient, TranscriptionResult
 from app.config import Settings
 from app.errors import EdgeError
@@ -55,7 +56,12 @@ def test_evaluate_handles_three_comprehension_levels(
         }
     )
     ollama = FakeOllamaClient(model_content)
-    app = create_app(Settings(), ollama_client=ollama, stt_client=FakeSttClient())
+    app = create_app(
+        Settings(),
+        ollama_client=ollama,
+        stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
+    )
 
     with TestClient(app) as client:
         response = client.post("/evaluate", json=evaluation_payload())
@@ -87,7 +93,12 @@ def test_evaluation_prompt_contains_only_educational_inputs() -> None:
             }
         )
     )
-    app = create_app(Settings(), ollama_client=ollama, stt_client=FakeSttClient())
+    app = create_app(
+        Settings(),
+        ollama_client=ollama,
+        stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
+    )
 
     with TestClient(app) as client:
         response = client.post("/evaluate", json=evaluation_payload())
@@ -132,6 +143,7 @@ def test_invalid_model_output_is_a_non_retryable_502(content: str) -> None:
         Settings(),
         ollama_client=FakeOllamaClient(content),
         stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
     )
 
     with TestClient(app) as client:
@@ -161,6 +173,7 @@ def test_gemma_timeout_is_retryable() -> None:
         Settings(),
         ollama_client=ErrorOllamaClient(),
         stt_client=FakeSttClient(),
+        tts_client=FakePiperClient(available=False),
     )
 
     with TestClient(app) as client:
@@ -209,6 +222,7 @@ def test_health_reports_capabilities_without_failing_globally() -> None:
         Settings(),
         ollama_client=FakeOllamaClient("{}", available=False),
         stt_client=FakeSttClient(available=False),
+        tts_client=FakePiperClient(available=False),
     )
 
     with TestClient(app) as client:
@@ -228,8 +242,8 @@ def test_health_reports_capabilities_without_failing_globally() -> None:
             },
             "tts": {
                 "available": False,
-                "backend": "not_configured",
-                "voice": "es",
+                "backend": "piper",
+                "voice": "yachi-es",
             },
         },
     }
@@ -245,7 +259,12 @@ def test_transcribe_uses_temporary_file_and_returns_contract() -> None:
             duration_ms=1400,
         )
     )
-    app = create_app(Settings(), ollama_client=FakeOllamaClient("{}"), stt_client=stt)
+    app = create_app(
+        Settings(),
+        ollama_client=FakeOllamaClient("{}"),
+        stt_client=stt,
+        tts_client=FakePiperClient(available=False),
+    )
 
     with TestClient(app) as client:
         response = client.post(
