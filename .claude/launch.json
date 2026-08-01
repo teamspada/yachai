@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "yachai-web",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd apps\\mobile && flutter run -d web-server --web-port=5757"
+      ],
+      "port": 5757
+    }
+  ]
+}
