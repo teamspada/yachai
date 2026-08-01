@@ -14,6 +14,7 @@ class PhaseScreen extends StatefulWidget {
     this.speaker = const NoopFeedbackSpeaker(),
     this.phases = demoLearningPhases,
     this.onFinished,
+    this.finishLabel,
     super.key,
   });
 
@@ -22,6 +23,7 @@ class PhaseScreen extends StatefulWidget {
   final FeedbackSpeaker speaker;
   final List<LearningPhase> phases;
   final VoidCallback? onFinished;
+  final String? finishLabel;
 
   @override
   State<PhaseScreen> createState() => _PhaseScreenState();
@@ -74,9 +76,11 @@ class _PhaseScreenState extends State<PhaseScreen> {
         stars: _controller.totalStars,
         points: _controller.totalPoints,
         onFinish: widget.onFinished ?? _controller.restart,
-        finishLabel: widget.onFinished == null
-            ? 'Practicar otra vez'
-            : 'Volver a la Ruta',
+        finishLabel:
+            widget.finishLabel ??
+            (widget.onFinished == null
+                ? 'Practicar otra vez'
+                : 'Volver a la Ruta'),
       );
     }
 
@@ -314,20 +318,23 @@ class _QuestionCard extends StatelessWidget {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            childrenPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.lightbulb_rounded, color: Colors.amber),
-            title: const Text('Necesito una pista'),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 8, left: 40),
-                  child: Text(hint),
+          Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.lightbulb_rounded, color: Colors.amber),
+              title: const Text('Necesito una pista'),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 8, left: 40),
+                    child: Text(hint),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
