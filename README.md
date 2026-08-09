@@ -1,6 +1,18 @@
 # YachAI
 
 <p align="center">
+  <a href="https://www.kaggle.com/competitions/build-with-gemma-gdg-lima-ai/writeups/yachai-spada"><img src="https://img.shields.io/badge/Kaggle-Writeup-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle Writeup"></a>
+  <img src="https://img.shields.io/badge/Build_with_Gemma-GDG_Lima_2026-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Build with Gemma — GDG Lima 2026">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Apache_2.0-blue?style=flat-square" alt="Licencia Apache 2.0"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama">
+  <img src="https://img.shields.io/badge/Gemma-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemma">
+</p>
+
+<p align="center">
   <img src="docs/assets/cover.png" alt="YachAI — Tutor de comprensión lectora con IA 100% local" width="720">
 </p>
 
@@ -204,6 +216,8 @@ YachAI participa en **Build with Gemma — GDG Lima AI Competition**, dentro de 
 3. Multimodal AI Applications.
 
 La prioridad es demostrar un flujo funcional en el que Gemma sea central, la inferencia pueda ejecutarse localmente y la retroalimentación cambie según la respuesta del estudiante.
+
+El informe completo del proyecto (problema, arquitectura, uso de Gemma, resultados e impacto) está en el [writeup de Kaggle](https://www.kaggle.com/competitions/build-with-gemma-gdg-lima-ai/writeups/yachai-spada).
 
 ## Limitaciones
 
