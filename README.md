@@ -1,5 +1,9 @@
 # YachAI
 
+<p align="center">
+  <img src="docs/assets/cover.png" alt="YachAI — Tutor de comprensión lectora con IA 100% local" width="720">
+</p>
+
 > Tutor educativo de comprensión lectora con inteligencia artificial local para estudiantes de primaria en contextos con conectividad limitada.
 
 YachAI es un proyecto para la competencia **Build with Gemma — GDG Lima AI Competition 2026**. Su objetivo es acompañar a estudiantes de primaria durante la lectura de cuentos breves, evaluar sus respuestas con Gemma y ofrecer retroalimentación adaptativa sin depender permanentemente de Internet.
@@ -8,7 +12,10 @@ El proyecto contribuye principalmente al **ODS 4: Educación de calidad** y, de 
 
 ## El problema
 
-Los estudiantes de primaria de zonas rurales pueden enfrentar dificultades de comprensión lectora, acceso limitado a acompañamiento personalizado y conectividad inestable. Muchas herramientas educativas con inteligencia artificial dependen de servicios en la nube, lo que reduce su utilidad cuando la conexión es intermitente o inexistente.
+Según PISA 2022, el 50 % de los estudiantes peruanos tiene bajo rendimiento en comprensión lectora, casi el doble del promedio de la OCDE (26 %)[^pisa]. Los estudiantes de primaria de zonas rurales enfrentan además acceso limitado a acompañamiento personalizado y conectividad inestable: aunque cada vez hay más hogares con dispositivos móviles, el uso de internet en el área rural del Perú fue de 55.8 % en 2024, todavía muy por debajo del promedio urbano[^inei]. Muchas herramientas educativas con inteligencia artificial dependen de servicios en la nube, lo que reduce su utilidad cuando la conexión es intermitente o inexistente.
+
+[^pisa]: [MINEDU — PISA 2022: el Perú mantiene sus resultados en las competencias de lectura y ciencia](http://umc.minedu.gob.pe/pisa-2022-el-peru-mantiene-sus-resultados-en-las-competencias-de-lectura-y-ciencia/)
+[^inei]: [INEI — Uso de Internet en Perú alcanza el 79,9 %: crece la conectividad en áreas rurales](https://cuadernoborrador.com/2024/10/01/uso-de-internet-en-peru-alcanza-el-799-crece-la-conectividad-en-areas-rurales-y-entre-jovenes-segun-informe-del-inei/)
 
 YachAI propone una experiencia de práctica que:
 
@@ -21,7 +28,7 @@ YachAI propone una experiencia de práctica que:
 
 ## Cómo funciona
 
-El flujo objetivo del MVP es:
+El flujo del MVP es:
 
 ```text
 Crear perfil
@@ -50,32 +57,47 @@ Ejemplo del resultado pedagógico esperado:
 
 Los puntos, estrellas y medallas se calculan mediante reglas de la aplicación, no con el modelo.
 
-## Arquitectura objetivo
+## Capturas de pantalla
 
-La arquitectura es **edge-first**: la nube puede ampliar el sistema, pero no debe ser necesaria para iniciar, continuar o terminar una sesión.
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/01-bienvenida.png" width="200"><br>Bienvenida</td>
+    <td align="center"><img src="docs/assets/screenshots/02-mapa-de-niveles.png" width="200"><br>Mapa de niveles</td>
+    <td align="center"><img src="docs/assets/screenshots/03-lectura-y-pregunta.png" width="200"><br>Lectura y pregunta</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/04-respuesta-por-voz.png" width="200"><br>Respuesta por voz</td>
+    <td align="center"><img src="docs/assets/screenshots/05-retroalimentacion.png" width="200"><br>Retroalimentación de Gemma</td>
+    <td align="center"><img src="docs/assets/screenshots/06-biblioteca.png" width="200"><br>Biblioteca y logros</td>
+  </tr>
+</table>
+
+## Arquitectura
+
+La arquitectura es **edge-first**: la nube puede ampliar el sistema, pero no debe ser necesaria para iniciar, continuar o terminar una sesión. Gemma no corre en el celular del estudiante (sería inviable en dispositivos de gama media/baja); corre en una estación compartida —la laptop del profesor o una computadora del colegio— gracias a la cuantización, sin necesitar GPU dedicada.
 
 ```text
-Aplicación Flutter
+Aplicación Flutter (celular del estudiante)
         │
         │ HTTP sobre una red local o hotspot
         ▼
-Servicio edge en Python
-        ├── STT local
-        ├── Gemma local
-        └── TTS local
+Servicio edge en Python (estación compartida)
+        ├── STT local (faster-whisper)
+        ├── Gemma local (vía Ollama)
+        └── TTS local (Piper, como respaldo del TTS nativo)
 ```
 
 Responsabilidades principales:
 
 | Componente | Responsabilidad |
 |---|---|
-| Flutter | Experiencia del estudiante, contenido, perfil y progreso local |
+| Flutter | Experiencia del estudiante, contenido, perfil y progreso local, y síntesis de voz nativa |
 | Servicio edge | API local y coordinación de los modelos |
 | STT | Conversión de la respuesta hablada a texto |
 | Gemma | Evaluación pedagógica estructurada y adaptativa |
-| TTS | Lectura local de narraciones y retroalimentación |
+| TTS | Síntesis de voz de respaldo si la síntesis nativa del dispositivo falla |
 
-Los contratos previstos para la integración son `GET /health`, `POST /transcribe`, `POST /evaluate` y `POST /speak`.
+Los contratos principales son `GET /health`, `POST /transcribe`, `POST /evaluate` y `POST /speak`. El servicio expone además `GET /tts/status` (disponibilidad de la voz) y `GET /setup` (página con QR para que el celular se conecte a la IP local de la estación, sin depender de un servicio externo).
 
 ## Alcance del MVP
 
@@ -95,30 +117,45 @@ No forman parte del MVP el entrenamiento o fine-tuning de Gemma, la generación 
 
 ## Estado actual
 
-El repositorio está en una etapa inicial. Actualmente contiene el esqueleto de la aplicación Flutter en `apps/mobile`. El servicio edge, la integración con Gemma, STT, TTS, el contenido educativo y los flujos descritos en este documento forman parte de la implementación planificada del MVP.
+YachAI es un prototipo funcional construido durante la hackathon. El flujo completo descrito en este documento —perfil, mundos y niveles, lectura, respuesta por voz, evaluación con Gemma, retroalimentación hablada y progreso— está implementado tanto en la aplicación Flutter (`apps/mobile`) como en el servicio edge (`apps/edge-service`).
 
-Esta distinción es importante: las secciones anteriores describen el producto y la arquitectura objetivo, no funcionalidades ya terminadas.
+Sigue siendo un prototipo de hackathon, no un producto listo para producción: no ha pasado por una validación pedagógica formal con docentes o estudiantes reales (ver [Limitaciones](#limitaciones)).
 
 ## Estructura del repositorio
 
 ```text
 .
 ├── apps/
+│   ├── edge-service/    # API en FastAPI: Gemma (Ollama), STT y TTS locales
 │   └── mobile/          # Aplicación Flutter
-├── .env.example        # Plantilla de configuración
+├── docs/
+│   └── assets/          # Capturas e imágenes usadas en este README
+├── LICENSE              # Apache License 2.0
 └── README.md
 ```
 
-La estructura objetivo incorporará `apps/edge-service` para la API y los modelos locales, además de assets de contenido dentro de la aplicación móvil.
+La plantilla de configuración del servicio edge está en `apps/edge-service/.env.example`.
 
-## Ejecutar la aplicación actual
+## Ejecutar el proyecto
 
-### Requisitos
+Para el flujo completo (lectura, voz y evaluación con Gemma) se necesitan dos partes corriendo: el servicio edge y la app móvil.
 
-- Flutter compatible con Dart `^3.12.2`.
-- Android Studio, Xcode o un navegador configurado como destino de Flutter.
+### Servicio edge
 
-### Instalación
+Requiere Python 3.12/3.13, Ollama con el modelo `gemma4:e2b`, y FFmpeg. Instrucciones completas, incluyendo la conexión por QR desde el celular, en [`apps/edge-service/README.md`](apps/edge-service/README.md):
+
+```bash
+cd apps/edge-service
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+ollama serve & ollama pull gemma4:e2b
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### Aplicación móvil
+
+Requiere Flutter compatible con Dart `^3.12.2`, y Android Studio, Xcode o un navegador configurado como destino de Flutter.
 
 ```bash
 git clone <URL_DEL_REPOSITORIO>
@@ -126,6 +163,8 @@ cd yachai/apps/mobile
 flutter pub get
 flutter run
 ```
+
+Desde **Perfil → Configurar servidor local**, escanea el QR que expone el servicio edge en `/setup` para conectar la app a la estación local.
 
 Para comprobar el estado del proyecto:
 
@@ -147,16 +186,14 @@ flutter test
 - Utilizar perfiles ficticios o anónimos durante la demostración.
 - Validar las respuestas estructuradas de Gemma en el servicio edge.
 
-## Tecnologías previstas
+## Tecnologías
 
 - **Aplicación:** Flutter y Dart.
 - **Servicio edge:** Python y FastAPI.
-- **Modelo:** Gemma ejecutado localmente.
-- **STT:** motor de transcripción local.
-- **TTS:** Piper u otra alternativa local, con feedback textual como respaldo.
-- **Persistencia:** almacenamiento local simple para perfiles y progreso.
-
-Las variantes y herramientas concretas del servicio edge se confirmarán después de validar compatibilidad, latencia y consumo de recursos en el equipo de demostración.
+- **Modelo:** Gemma 4 (`gemma4:e2b`), ejecutado localmente vía Ollama.
+- **STT:** faster-whisper (modelo `small`), en el servicio edge.
+- **TTS:** síntesis nativa del dispositivo (`flutter_tts`) como método principal; Piper en el servicio edge como respaldo si la síntesis nativa falla.
+- **Persistencia:** `SharedPreferences` para perfil y progreso, almacenados en el dispositivo.
 
 ## Hackathon
 
@@ -182,4 +219,4 @@ YachAI es un prototipo educativo. Todavía no ha sido validado mediante una eval
 
 ## Licencia
 
-La licencia del proyecto está pendiente de definición. Antes de distribuir o reutilizar el código, consulta la licencia que se incorpore al repositorio.
+El proyecto se distribuye bajo [Apache License 2.0](LICENSE). La voz de Piper usada por el servicio edge se distribuye bajo GPL-3.0 y no está incluida en este repositorio; revisa su compatibilidad de licencia antes de redistribuirla (ver [`apps/edge-service/README.md`](apps/edge-service/README.md)).
