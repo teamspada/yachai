@@ -1,4 +1,4 @@
-# YachAI
+<h1 align="center">YachAI</h1>
 
 <p align="center">
   <a href="https://www.kaggle.com/competitions/build-with-gemma-gdg-lima-ai/writeups/yachai-spada"><img src="https://img.shields.io/badge/Kaggle-Writeup-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle Writeup"></a>
